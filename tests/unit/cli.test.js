@@ -1,7 +1,7 @@
 import test from 'node:test';
+import { tempDir } from '../helpers/tmp.js';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { run, parseCli } from '../../lib/cli.js';
@@ -68,7 +68,7 @@ test('keeping all phases, and a time-based warm-up instead', async () => {
 });
 
 test('setup() and teardown() samples are not counted', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  const dir = tempDir();
   const lines = readFileSync(fixture('run.ndjson'), 'utf8').split('\n').slice(0, -2);
   const pt = (t, group) => JSON.stringify({ metric: 'http_req_duration', type: 'Point', data: { time: t, value: 999, tags: { group, name: 'setup-call' } } });
   const file = join(dir, 'with-setup.ndjson');
@@ -92,7 +92,7 @@ test('without http_req_duration', async () => {
 });
 
 test('run writes Markdown to stdout and JSON to a file', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  const dir = tempDir();
   const c = capture();
   const code = await run(['report', fixture('run.ndjson'), '--json', join(dir, 'r.json')], c.io);
   assert.equal(code, 0, c.err);
@@ -106,7 +106,7 @@ test('run writes Markdown to stdout and JSON to a file', async () => {
 });
 
 test('--md writes to a file instead of stdout', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  const dir = tempDir();
   const c = capture();
   assert.equal(await run(['report', fixture('run.csv'), '--md', join(dir, 'r.md'), '--exclude-phase', 'none'], c.io), 0);
   assert.equal(c.out, '');

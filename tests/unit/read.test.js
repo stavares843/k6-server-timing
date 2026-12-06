@@ -1,7 +1,7 @@
 import test from 'node:test';
+import { tempDir } from '../helpers/tmp.js';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { parseTimestamp, parseCsvLine, parseExtraTags, readSamples, csvRowReader } from '../../lib/read.js';
@@ -74,7 +74,7 @@ test('NDJSON and CSV fixtures yield the same samples', async () => {
 });
 
 test('reads gzip output and keeps every metric when none are named', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  const dir = tempDir();
   const gz = join(dir, 'out.json.gz');
   writeFileSync(gz, gzipSync(readFileSync(fixture('run.ndjson'))));
   const { out } = await collect(gz);
@@ -94,7 +94,7 @@ test('a truncated gzip file yields the lines before the cut, flagged as truncate
 });
 
 test('a gzip header with nothing after it is truncated, not fatal; other errors still throw', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  const dir = tempDir();
   const gz = join(dir, 'empty.json.gz');
   writeFileSync(gz, gzipSync('{"type":"Point"}\n').subarray(0, 4));
   const { out, stats } = await collect(gz);
@@ -104,7 +104,7 @@ test('a gzip header with nothing after it is truncated, not fatal; other errors 
 });
 
 test('lines that are not {...} count as malformed even when no wanted metric is named', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  const dir = tempDir();
   const file = join(dir, 'bad.json');
   const point = (m, v) => JSON.stringify({ metric: m, type: 'Point', data: { time: '2026-01-01T00:00:00Z', value: v, tags: {} } });
   writeFileSync(file, [point('server_timing', 1), '{"metric":"vus","type":"Po', 'garbage', point('vus', 2), '{not json}', point('server_timing', 3)].join('\n') + '\n');

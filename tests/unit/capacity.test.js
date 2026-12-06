@@ -1,7 +1,7 @@
 import test from 'node:test';
+import { tempDir } from '../helpers/tmp.js';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadCapacity, capacityAt, capacityCollector, renderCapacity } from '../../lib/capacity.js';
 import { buildReport } from '../../lib/report.js';
@@ -21,7 +21,7 @@ test('loadCapacity reads mixed timestamps, sorts, and takes the label from the h
 });
 
 test('loadCapacity without a header, and bad rows', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  const dir = tempDir();
   writeFileSync(join(dir, 'a.csv'), `${T0},1\n# comment\n\n${T0 + 1000},2\n`);
   const a = await loadCapacity(join(dir, 'a.csv'));
   assert.equal(a.label, 'capacity');
@@ -74,7 +74,7 @@ test('samples before the first capacity point are counted as unmatched', async (
 });
 
 test('--capacity through the CLI', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  const dir = tempDir();
   let out = '';
   const code = await run(['report', fixture('run.csv'), '--capacity', fixture('capacity.csv'), '--json', join(dir, 'r.json')], {
     stdout: { write: (s) => (out += s) },
@@ -86,7 +86,7 @@ test('--capacity through the CLI', async () => {
 });
 
 test('loadCapacity: header after comments, numeric levels, zone-less timestamps as UTC', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  const dir = tempDir();
   writeFileSync(
     join(dir, 'e.csv'),
     ['# exported from the autoscaler', '', 'time,pods', '2026-01-01 00:00:10,3', '2026-01-01T00:00:20Z,3.0', `${(T0 + 30000) / 1000},03`, `${T0 + 40000},large`].join('\n') + '\n'
@@ -105,7 +105,7 @@ test('loadCapacity: header after comments, numeric levels, zone-less timestamps 
 });
 
 test('3 and 3.0 are one capacity level in the report', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  const dir = tempDir();
   writeFileSync(join(dir, 'g.csv'), `timestamp,pods\n${T0},3\n${T0 + 30000},3.0\n`);
   const collector = capacityCollector(await loadCapacity(join(dir, 'g.csv')));
   await buildReport(fixture('run.ndjson'), { excludePhases: [], onKeptSample: collector.onKeptSample });

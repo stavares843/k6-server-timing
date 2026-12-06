@@ -1,7 +1,7 @@
 import test from 'node:test';
+import { tempDir } from '../helpers/tmp.js';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildReport } from '../../lib/report.js';
 import { compareReports, renderComparison, loadBaseline } from '../../lib/compare.js';
@@ -54,7 +54,7 @@ test('renderComparison', async () => {
 });
 
 test('--compare through the CLI, into Markdown and JSON', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  const dir = tempDir();
   writeFileSync(join(dir, 'baseline.json'), JSON.stringify(await makeBaseline()));
   let out = '';
   const io = { stdout: { write: (s) => (out += s) }, stderr: { write: (s) => assert.fail(s) } };
@@ -66,7 +66,7 @@ test('--compare through the CLI, into Markdown and JSON', async () => {
 });
 
 test('a file that is not a report is refused', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  const dir = tempDir();
   writeFileSync(join(dir, 'x.json'), '{"rows":[]}');
   writeFileSync(join(dir, 'y.json'), 'not json');
   await assert.rejects(loadBaseline(join(dir, 'x.json')), /not a k6-server-timing JSON report/);
