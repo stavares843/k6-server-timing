@@ -4,6 +4,8 @@ Split k6 response times into app, database and upstream time, using the W3C
 [`Server-Timing`](https://www.w3.org/TR/server-timing/) header your server
 already knows how to send.
 
+![Terminal animation of k6-server-timing running](https://raw.githubusercontent.com/stavares843/k6-server-timing/main/docs/k6-server-timing.gif)
+
 - A **k6 module** (one self-contained file, k6 built-ins only) that parses the
   header, records each timing as a k6 Trend, tags requests by load phase,
   aborts a run whose server does not send the header, and prints a
