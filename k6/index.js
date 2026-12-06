@@ -9,6 +9,8 @@
 // The syntax is kept conservative (no optional chaining, no ??) so it runs on
 // every k6 release with ES module support.
 
+import http from 'k6/http';
+import exec from 'k6/execution';
 import { Trend, Rate } from 'k6/metrics';
 
 // ---------------------------------------------------------------------------
@@ -311,6 +313,54 @@ export function trackServerTiming(res, options) {
     serverTimingTrend.add(e.duration, sampleTags);
     var own = registered[metricNameFor(e.name, prefix)];
     if (own) own.add(e.duration, tags);
+  }
+  return entries;
+}
+
+// ---------------------------------------------------------------------------
+// Pre-flight check for setup()
+// ---------------------------------------------------------------------------
+
+/**
+ * Makes one request and aborts the whole test (k6/execution test.abort) when
+ * the response has no Server-Timing header, or lacks any of the expected
+ * timing names. Use it in setup() so a long run does not finish with empty
+ * DB and API columns.
+ *
+ *   url      request URL
+ *   params   k6 request params (headers, tags, timeout, ...)
+ *   options  { names: ['app', 'db'], method: 'GET', body: null }
+ *
+ * Returns the parsed entries when the check passes.
+ */
+export function requireServerTiming(url, params, options) {
+  var opts = options || {};
+  var method = (opts.method || 'GET').toUpperCase();
+  var names = opts.names || [];
+  var res = http.request(method, url, opts.body === undefined ? null : opts.body, params || {});
+  var where = method + ' ' + url + ' (HTTP ' + res.status + ')';
+
+  if (!res.status) {
+    exec.test.abort('k6-server-timing: ' + where + ' failed before a response arrived: ' + (res.error || 'no response'));
+  }
+  var header = getServerTimingHeader(res.headers);
+  if (header === undefined) {
+    exec.test.abort(
+      'k6-server-timing: ' + where + ' returned no Server-Timing header. Make the server emit it ' +
+        '(and expose it through any proxy or CDN in front) before running the load test.'
+    );
+  }
+  var entries = parseServerTiming(header);
+  var seen = {};
+  for (var i = 0; i < entries.length; i++) seen[entries[i].name] = true;
+  var missing = [];
+  for (var j = 0; j < names.length; j++) if (!seen[names[j]]) missing.push(names[j]);
+  if (entries.length === 0 || missing.length > 0) {
+    exec.test.abort(
+      'k6-server-timing: ' + where + ' sent Server-Timing "' + header + '"' +
+        (entries.length === 0 ? ' with no parseable entries' : ' without ' + missing.join(', ')) +
+        '. Expected: ' + (names.length ? names.join(', ') : 'at least one entry') + '.'
+    );
   }
   return entries;
 }
