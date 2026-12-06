@@ -89,6 +89,18 @@ test('currentPhase reads the running scenario stages', () => {
   assert.equal(currentPhase(), 'sustain');
 });
 
+test('currentPhase: unset or null startVUs means 1, as in k6', () => {
+  const flatAtOne = [{ duration: '1m', target: 1 }];
+  for (const startVUs of [undefined, null]) {
+    atElapsed(5000, { executor: 'ramping-vus', startVUs, stages: flatAtOne });
+    assert.equal(currentPhase(), 'sustain', String(startVUs));
+  }
+  atElapsed(5000, { executor: 'ramping-vus', startVUs: 0, stages: flatAtOne });
+  assert.equal(currentPhase(), 'ramp-up');
+  atElapsed(5000, { executor: 'ramping-arrival-rate', startRate: null, stages: flatAtOne });
+  assert.equal(currentPhase(), 'ramp-up');
+});
+
 test('currentPhase for executors without stages, ranges and setup', () => {
   atElapsed(5000, { executor: 'constant-vus', vus: 5, duration: '1m' });
   assert.equal(currentPhase(), 'sustain');

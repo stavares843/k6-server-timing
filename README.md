@@ -259,7 +259,9 @@ and labels each stage by what its target does: up is `ramp-up`, flat is
 
 The tag is set on the VU (`exec.vu.metrics.tags`, or `exec.vu.tags` on older
 k6), so it lands on every later sample from that VU, `http_req_duration`
-included. The CLI leaves `warmup` out by default.
+included. The CLI leaves `warmup` out by default. Samples from a scenario
+whose `exec` function never calls `tagPhase` have no phase tag and are
+reported under `(none)`.
 
 ### Per-request rows
 

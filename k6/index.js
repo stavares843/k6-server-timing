@@ -568,7 +568,12 @@ export function currentPhase(config) {
     sc = null;
   }
   if (sc && sc.stages && sc.stages.length) {
-    var start = sc.startVUs !== undefined ? sc.startVUs : sc.startRate !== undefined ? sc.startRate : 0;
+    // k6 defaults startVUs to 1 (ramping-vus) and startRate to 0
+    // (ramping-arrival-rate); null in the options means the same as unset.
+    var start;
+    if (sc.startVUs !== undefined && sc.startVUs !== null) start = sc.startVUs;
+    else if (sc.startRate !== undefined && sc.startRate !== null) start = sc.startRate;
+    else start = sc.executor === 'ramping-arrival-rate' ? 0 : 1;
     return phaseFromStages(sc.stages, elapsed, { warmup: cfg.warmup, startTarget: start });
   }
   if (cfg.warmup !== undefined && typeof cfg.warmup !== 'number' && elapsed < parseDuration(cfg.warmup)) {
