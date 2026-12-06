@@ -364,3 +364,154 @@ export function requireServerTiming(url, params, options) {
   }
   return entries;
 }
+
+// ---------------------------------------------------------------------------
+// Load phases
+// ---------------------------------------------------------------------------
+//
+// tagPhase() sets a VU-level "phase" tag at the start of an iteration. k6 adds
+// VU tags to every sample emitted afterwards, http_req_duration and
+// server_timing included, so warm-up can be filtered out later.
+//
+// The phase comes from the running scenario's own stages (read back through
+// k6/execution: exec.test.options.scenarios[name].stages and
+// exec.scenario.startTime), or from explicit time ranges for executors
+// without stages.
+
+export var PHASES = { WARMUP: 'warmup', RAMP_UP: 'ramp-up', SUSTAIN: 'sustain', RAMP_DOWN: 'ramp-down' };
+
+var UNIT_MS = { ms: 1, s: 1000, m: 60000, h: 3600000 };
+
+/**
+ * Parses a k6 duration ("1m30s", "500ms", "2h", "1.5s") or a number of
+ * milliseconds. Throws on anything else.
+ */
+export function parseDuration(value) {
+  if (typeof value === 'number' && isFinite(value) && value >= 0) return value;
+  var s = String(value === undefined || value === null ? '' : value).trim();
+  if (/^\d+(\.\d+)?$/.test(s)) return parseFloat(s) * 1000; // bare number: seconds, as k6 reads it
+  var re = /(\d+(?:\.\d+)?)(ms|h|m|s)/g;
+  var total = 0;
+  var consumed = 0;
+  var m;
+  while ((m = re.exec(s)) !== null) {
+    if (m.index !== consumed) break;
+    total += parseFloat(m[1]) * UNIT_MS[m[2]];
+    consumed = re.lastIndex;
+  }
+  if (!s || consumed !== s.length) throw new Error('k6-server-timing: cannot read duration "' + value + '"');
+  return total;
+}
+
+/**
+ * Labels each stage. A stage that raises the target is ramp-up, one that
+ * keeps it is sustain, one that lowers it is ramp-down. With warmup set to a
+ * number, that many leading stages are labelled warmup instead.
+ * Returns [{ index, startMs, endMs, target, phase }].
+ */
+export function classifyStages(stages, options) {
+  var opts = options || {};
+  var prev = Number(opts.startTarget || 0);
+  var warmStages = typeof opts.warmup === 'number' ? opts.warmup : 0;
+  var t = 0;
+  var out = [];
+  for (var i = 0; i < (stages || []).length; i++) {
+    var st = stages[i];
+    var d = parseDuration(st.duration);
+    var target = Number(st.target);
+    var phase = target > prev ? PHASES.RAMP_UP : target < prev ? PHASES.RAMP_DOWN : PHASES.SUSTAIN;
+    if (i < warmStages) phase = PHASES.WARMUP;
+    out.push({ index: i, startMs: t, endMs: t + d, target: target, phase: phase });
+    t += d;
+    prev = target;
+  }
+  return out;
+}
+
+/**
+ * Phase at elapsedMs into a stages-based scenario.
+ * options.warmup: number of leading stages, or a duration ("30s") during
+ * which everything is warmup. After the last stage (graceful ramp-down) the
+ * phase is ramp-down.
+ */
+export function phaseFromStages(stages, elapsedMs, options) {
+  var opts = options || {};
+  if (opts.warmup !== undefined && typeof opts.warmup !== 'number') {
+    if (elapsedMs < parseDuration(opts.warmup)) return PHASES.WARMUP;
+  }
+  var list = classifyStages(stages, opts);
+  if (list.length === 0) return PHASES.SUSTAIN;
+  for (var i = 0; i < list.length; i++) {
+    if (elapsedMs < list[i].endMs) return list[i].phase;
+  }
+  return PHASES.RAMP_DOWN;
+}
+
+/**
+ * Phase from explicit, consecutive time ranges measured from scenario start:
+ *   [{ name: 'warmup', until: '30s' }, { name: 'sustain', until: '5m' }, { name: 'ramp-down' }]
+ * A range without until is open-ended. Past the last bounded range: "after".
+ */
+export function phaseFromRanges(ranges, elapsedMs) {
+  for (var i = 0; i < (ranges || []).length; i++) {
+    var r = ranges[i];
+    if (r.until === undefined || elapsedMs < parseDuration(r.until)) return r.name;
+  }
+  return 'after';
+}
+
+function scenarioConfig() {
+  var opts = exec.test && exec.test.options;
+  var scenarios = (opts && opts.scenarios) || {};
+  return scenarios[exec.scenario.name] || null;
+}
+
+/**
+ * Current phase of the calling VU.
+ *   config.ranges  explicit time ranges (see phaseFromRanges); wins when set
+ *   config.warmup  leading stage count, or a duration
+ * Executors without stages (constant-vus, constant-arrival-rate, ...) report
+ * sustain, or warmup inside a duration warmup. Outside a scenario (setup,
+ * teardown) the phase is "setup".
+ */
+export function currentPhase(config) {
+  var cfg = config || {};
+  var scenario;
+  try {
+    scenario = exec.scenario;
+  } catch (e) {
+    return 'setup';
+  }
+  if (!scenario || !scenario.startTime) return 'setup';
+  var elapsed = Date.now() - scenario.startTime;
+  if (cfg.ranges) return phaseFromRanges(cfg.ranges, elapsed);
+  var sc = null;
+  try {
+    sc = scenarioConfig();
+  } catch (e) {
+    sc = null;
+  }
+  if (sc && sc.stages && sc.stages.length) {
+    var start = sc.startVUs !== undefined ? sc.startVUs : sc.startRate !== undefined ? sc.startRate : 0;
+    return phaseFromStages(sc.stages, elapsed, { warmup: cfg.warmup, startTarget: start });
+  }
+  if (cfg.warmup !== undefined && typeof cfg.warmup !== 'number' && elapsed < parseDuration(cfg.warmup)) {
+    return PHASES.WARMUP;
+  }
+  return PHASES.SUSTAIN;
+}
+
+/**
+ * Computes the current phase and stores it as a VU tag (default "phase"), so
+ * every later sample from this VU carries it. Call it first thing in the
+ * default function. Returns the phase.
+ */
+export function tagPhase(config) {
+  var cfg = config || {};
+  var phase = currentPhase(cfg);
+  var tagName = cfg.tag || 'phase';
+  var vu = exec.vu;
+  if (vu && vu.metrics && vu.metrics.tags) vu.metrics.tags[tagName] = phase;
+  else if (vu && vu.tags) vu.tags[tagName] = phase;
+  return phase;
+}
