@@ -2,18 +2,19 @@
 // written in k6's `--out json` and `--out csv` formats, and
 // run.truncated.ndjson.gz: the first 200 NDJSON lines gzipped and cut off at
 // 60% of the compressed size, like a k6 run killed while writing .gz output.
-//   node tests/helpers/make-fixtures.js
+//   node --import tsx tests/helpers/make-fixtures.ts
 import { writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 
 const START = Date.parse('2026-01-01T00:00:00Z');
-const phaseAt = (s) => (s < 10 ? 'warmup' : s < 20 ? 'ramp-up' : s < 50 ? 'sustain' : 'ramp-down');
+const phaseAt = (s: number) => (s < 10 ? 'warmup' : s < 20 ? 'ramp-up' : s < 50 ? 'sustain' : 'ramp-down');
 const routes = [
-  { name: 'GET /users/:id', group: '', app: (i) => 10 + (i % 10), db: (i) => 2 + (i % 5) },
-  { name: 'POST /orders', group: '::checkout', app: (i) => 50 + (i % 20), db: (i) => 20 + (i % 10) },
+  { name: 'GET /users/:id', group: '', app: (i: number) => 10 + (i % 10), db: (i: number) => 2 + (i % 5) },
+  { name: 'POST /orders', group: '::checkout', app: (i: number) => 50 + (i % 20), db: (i: number) => 20 + (i % 10) },
 ];
 
-const samples = [];
+type Sample = { metric: string; t: number; value: number; tags: Record<string, string> };
+const samples: Sample[] = [];
 for (let s = 0; s < 60; s++) {
   for (const r of routes) {
     const t = START + s * 1000 + (r.group ? 500 : 0);
@@ -34,9 +35,9 @@ for (let s = 0; s < 60; s++) {
   samples.push({ metric: 'vus', t: START + s * 1000, value: 5, tags: {} });
 }
 
-const iso = (t) => new Date(t).toISOString().replace('Z', '123+00:00').replace('.000123', '.000123');
+const iso = (t: number) => new Date(t).toISOString().replace('Z', '123+00:00').replace('.000123', '.000123');
 const metricDefs = ['http_req_duration', 'server_timing', 'server_timing_db', 'server_timing_missing', 'vus'];
-const json = [];
+const json: string[] = [];
 for (const m of metricDefs) {
   json.push(JSON.stringify({ type: 'Metric', data: { name: m, type: m === 'vus' ? 'gauge' : m.endsWith('missing') ? 'rate' : 'trend', contains: 'time', thresholds: [], submetrics: null }, metric: m }));
 }
@@ -49,7 +50,7 @@ const gz = gzipSync(json.slice(0, 200).join('\n') + '\n');
 writeFileSync(new URL('../fixtures/run.truncated.ndjson.gz', import.meta.url), gz.subarray(0, Math.floor(gz.length * 0.6)));
 
 const cols = ['metric_name', 'timestamp', 'metric_value', 'check', 'error', 'error_code', 'expected_response', 'group', 'method', 'name', 'proto', 'scenario', 'service', 'status', 'subproto', 'tls_version', 'url', 'extra_tags', 'metadata'];
-const csvQuote = (v) => (/[",]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v);
+const csvQuote = (v: string) => (/[",]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v);
 const csv = [cols.join(',')];
 for (const s of samples) {
   const known = new Set(cols);

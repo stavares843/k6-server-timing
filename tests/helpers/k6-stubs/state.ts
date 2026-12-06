@@ -1,5 +1,14 @@
 // Shared state for the k6 stand-ins. Tests reset and inspect it.
-export const state = (globalThis.__k6stub = globalThis.__k6stub || {
+export interface StubState {
+  initContext: boolean;
+  metrics: Map<string, any>;
+  http: ((req: { method: string; url: string; body: unknown; params?: object }) => unknown) | null;
+  exec: any;
+  aborted: string | null;
+}
+
+const g = globalThis as typeof globalThis & { __k6stub?: StubState };
+export const state: StubState = (g.__k6stub = g.__k6stub || {
   initContext: true,
   metrics: new Map(),
   http: null,

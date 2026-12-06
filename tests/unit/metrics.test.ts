@@ -15,7 +15,7 @@ function freshState() {
   }
 }
 
-const res = (headers, url = 'http://localhost/users/1') => ({ headers, request: { url } });
+const res = (headers: Record<string, string>, url = 'http://localhost/users/1') => ({ headers, request: { url } });
 
 test('built-in metrics are created at import time', () => {
   assert.equal(builtIns.get('server_timing').type, 'trend');

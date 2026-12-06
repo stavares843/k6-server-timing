@@ -3,4 +3,4 @@
 // in-memory stand-in under tests/helpers/k6-stubs/.
 import { register } from 'node:module';
 
-register('./k6-hooks.js', import.meta.url);
+register('./k6-hooks.ts', import.meta.url);

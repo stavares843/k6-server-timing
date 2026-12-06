@@ -26,12 +26,12 @@ const K6 = findK6();
 if (!K6 && process.env.REQUIRE_K6) throw new Error('REQUIRE_K6 is set but no k6 binary was found');
 const skip = K6 ? false : 'k6 binary not found (install k6 or set K6_BIN)';
 
-const here = (p) => new URL(p, import.meta.url).pathname;
-const round3 = (n) => Math.round(n * 1000) / 1000;
+const here = (p: string) => new URL(p, import.meta.url).pathname;
+const round3 = (n: number) => Math.round(n * 1000) / 1000;
 
 function startServer() {
   const emitted = new Map(); // timing -> values sent
-  const emit = (name, value) => {
+  const emit = (name: string, value: number) => {
     if (!emitted.has(name)) emitted.set(name, []);
     emitted.get(name).push(value);
   };
@@ -68,7 +68,7 @@ function startServer() {
   return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve({ server, emitted, base: `http://127.0.0.1:${server.address().port}` })));
 }
 
-function runK6(args, env) {
+function runK6(args: string[], env: Record<string, string>): Promise<{ code: number | null; out: string }> {
   return new Promise((resolve) => {
     const child = spawn(K6, args, { env: { ...process.env, K6_NO_USAGE_REPORT: 'true', ...env } });
     let out = '';
@@ -78,8 +78,8 @@ function runK6(args, env) {
   });
 }
 
-async function points(file, metric) {
-  const out = [];
+async function points(file: string, metric: string) {
+  const out: any[] = [];
   await readSamples(file, { metrics: [metric] }, (s) => out.push(s));
   return out;
 }

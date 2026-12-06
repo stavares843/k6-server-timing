@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as mod from '../../k6/index.js';
 
-const read = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
+const read = (p: string) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 
 test('every export of the k6 module is declared in index.d.ts', () => {
   const dts = read('k6/index.d.ts');

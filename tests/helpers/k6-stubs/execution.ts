@@ -10,7 +10,7 @@ export default {
   },
   get test() {
     return Object.assign({}, state.exec.test, {
-      abort(message) {
+      abort(message?: unknown) {
         state.aborted = message === undefined ? '' : String(message);
         throw new Error('test aborted: ' + state.aborted);
       },

@@ -9,7 +9,7 @@ import {
   serverTimingTextSummary,
 } from '../../k6/index.js';
 
-const trend = (p50, count = 10) => ({
+const trend = (p50: number, count = 10) => ({
   type: 'trend',
   contains: 'time',
   values: { 'p(50)': p50, 'p(90)': p50 * 2, 'p(95)': p50 * 3, 'p(99)': p50 * 4, max: p50 * 5, med: p50, count },

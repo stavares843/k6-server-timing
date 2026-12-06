@@ -75,7 +75,7 @@ test('phaseFromRanges', () => {
   assert.equal(phaseFromRanges([...ranges, { name: 'tail' }], 1e9), 'tail');
 });
 
-function atElapsed(ms, scenarioCfg) {
+function atElapsed(ms: number, scenarioCfg?: object) {
   resetState();
   state.exec.scenario = { name: 'load', startTime: Date.now() - ms };
   state.exec.test.options.scenarios = { load: scenarioCfg };

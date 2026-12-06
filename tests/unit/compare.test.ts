@@ -7,7 +7,7 @@ import { buildReport } from '../../dist/lib/report.js';
 import { compareReports, renderComparison, loadBaseline } from '../../dist/lib/compare.js';
 import { run } from '../../dist/lib/cli.js';
 
-const fixture = (f) => new URL('../fixtures/' + f, import.meta.url).pathname;
+const fixture = (f: string) => new URL('../fixtures/' + f, import.meta.url).pathname;
 
 async function makeBaseline() {
   const base = structuredClone(await buildReport(fixture('run.ndjson')));

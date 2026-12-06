@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { state, resetState } from '../helpers/k6-stubs/state.js';
 import { requireServerTiming } from '../../k6/index.js';
 
-function serve(status, headers, seen = []) {
+function serve(status: number, headers: Record<string, string>, seen: any[] = []) {
   resetState();
   state.http = (req) => {
     seen.push(req);

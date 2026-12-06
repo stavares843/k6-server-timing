@@ -7,7 +7,7 @@ import { loadCapacity, capacityAt, capacityCollector, renderCapacity } from '../
 import { buildReport } from '../../dist/lib/report.js';
 import { run } from '../../dist/lib/cli.js';
 
-const fixture = (f) => new URL('../fixtures/' + f, import.meta.url).pathname;
+const fixture = (f: string) => new URL('../fixtures/' + f, import.meta.url).pathname;
 const T0 = Date.parse('2026-01-01T00:00:00Z');
 
 test('loadCapacity reads mixed timestamps, sorts, and takes the label from the header', async () => {

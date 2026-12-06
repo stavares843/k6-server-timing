@@ -7,14 +7,14 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { run, parseCli } from '../../dist/lib/cli.js';
 import { buildReport } from '../../dist/lib/report.js';
 
-const fixture = (f) => new URL('../fixtures/' + f, import.meta.url).pathname;
+const fixture = (f: string) => new URL('../fixtures/' + f, import.meta.url).pathname;
 const bin = new URL('../../dist/bin/k6-server-timing.js', import.meta.url).pathname;
 
 function capture() {
   let out = '';
   let err = '';
   return {
-    io: { stdout: { write: (s) => (out += s) }, stderr: { write: (s) => (err += s) } },
+    io: { stdout: { write: (s: string) => (out += s) }, stderr: { write: (s: string) => (err += s) } },
     get out() {
       return out;
     },
@@ -24,7 +24,8 @@ function capture() {
   };
 }
 
-const row = (report, timing, route, phase = '(all)') =>
+type Row = { timing: string; route: string; phase: string; [k: string]: any };
+const row = (report: { rows: Row[] }, timing: string, route: string, phase = '(all)') =>
   report.rows.find((r) => r.timing === timing && r.route === route && r.phase === phase);
 
 test('NDJSON report: warm-up excluded by default, exact percentiles', async () => {

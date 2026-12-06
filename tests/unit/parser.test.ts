@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseServerTiming, getServerTimingHeader } from '../../k6/index.js';
 
-const brief = (list) => list.map((m) => [m.name, m.duration, m.description, m.hasDuration]);
+const brief = (list: any[]) => list.map((m) => [m.name, m.duration, m.description, m.hasDuration]);
 
 test('spec example: several metrics with dur and desc', () => {
   const out = parseServerTiming('miss, db;dur=53, app;dur=47.2');

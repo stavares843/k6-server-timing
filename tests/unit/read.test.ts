@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { parseTimestamp, parseCsvLine, parseExtraTags, readSamples, csvRowReader } from '../../dist/lib/read.js';
 
-const fixture = (f) => new URL('../fixtures/' + f, import.meta.url).pathname;
+const fixture = (f: string) => new URL('../fixtures/' + f, import.meta.url).pathname;
 
 test('parseTimestamp: RFC 3339 with micro and nanoseconds and offsets', () => {
   assert.equal(parseTimestamp('2026-01-01T00:00:00Z'), Date.parse('2026-01-01T00:00:00Z'));
@@ -45,13 +45,13 @@ test('csv header must be a k6 header', () => {
   assert.throws(() => csvRowReader('a,b,c'), /not a k6 csv file/);
 });
 
-async function collect(path, metrics) {
-  const out = [];
+async function collect(path: string, metrics?: string[]) {
+  const out: any[] = [];
   const stats = await readSamples(path, { metrics }, (s) => out.push(s));
   return { out, stats };
 }
 
-const canon = (list) =>
+const canon = (list: any[]) =>
   list
     .map((s) => {
       const tags = { ...s.tags };

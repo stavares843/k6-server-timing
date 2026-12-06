@@ -1,4 +1,4 @@
-// k6 script used by tests/integration/k6.test.js. Imports the module from disk
+// k6 script used by tests/integration/k6.test.ts. Imports the module from disk
 // the same way a user would after copying it next to their script.
 import http from 'k6/http';
 import { group, sleep } from 'k6';
