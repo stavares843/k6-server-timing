@@ -14,8 +14,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      # No dependencies to install. k6 is not on this runner, so the
-      # integration test reports itself as skipped here.
+      - run: npm ci
+      - run: npm run build
+      # k6 is not on this runner, so the integration test reports itself as skipped here.
       - run: npm test
 
   k6-integration:
@@ -27,6 +28,8 @@ jobs:
           node-version: 22
       - uses: grafana/setup-k6-action@v1
       - run: k6 version
+      - run: npm ci
+      - run: npm run build
       # REQUIRE_K6 turns a missing binary into a failure instead of a skip.
       - run: npm run test:integration
         env:
