@@ -84,3 +84,31 @@ test('--capacity through the CLI', async () => {
   assert.match(out, /## By instances/);
   assert.equal(JSON.parse(readFileSync(join(dir, 'r.json'), 'utf8')).capacity.label, 'instances');
 });
+
+test('loadCapacity: header after comments, numeric levels, zone-less timestamps as UTC', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  writeFileSync(
+    join(dir, 'e.csv'),
+    ['# exported from the autoscaler', '', 'time,pods', '2026-01-01 00:00:10,3', '2026-01-01T00:00:20Z,3.0', `${(T0 + 30000) / 1000},03`, `${T0 + 40000},large`].join('\n') + '\n'
+  );
+  const cap = await loadCapacity(join(dir, 'e.csv'));
+  assert.equal(cap.label, 'pods');
+  assert.deepEqual(cap.points, [
+    { time: T0 + 10000, value: '3' },
+    { time: T0 + 20000, value: '3' },
+    { time: T0 + 30000, value: '3' },
+    { time: T0 + 40000, value: 'large' },
+  ]);
+  // a header-like line after the first row is still an error
+  writeFileSync(join(dir, 'f.csv'), `${T0},1\ntime,pods\n`);
+  await assert.rejects(loadCapacity(join(dir, 'f.csv')), /f\.csv:2: cannot read timestamp "time"/);
+});
+
+test('3 and 3.0 are one capacity level in the report', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  writeFileSync(join(dir, 'g.csv'), `timestamp,pods\n${T0},3\n${T0 + 30000},3.0\n`);
+  const collector = capacityCollector(await loadCapacity(join(dir, 'g.csv')));
+  await buildReport(fixture('run.ndjson'), { excludePhases: [], onKeptSample: collector.onKeptSample });
+  const levels = collector.result().rows.filter((r) => r.timing === 'db').map((r) => r.capacity);
+  assert.deepEqual(levels, ['3']);
+});

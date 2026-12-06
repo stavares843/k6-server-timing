@@ -313,10 +313,13 @@ timestamp,instances
 1767225640,3
 ```
 
-Timestamps are RFC 3339 or epoch seconds or milliseconds; rows may be in any
+Timestamps are RFC 3339 or epoch seconds or milliseconds; a timestamp
+without a zone (`2026-01-01 00:00:05`) is read as UTC. Rows may be in any
 order and only need to exist when the value changes. Each sample takes the
-last value at or before its own time. The header's second column names the
-table.
+last value at or before its own time. The header is optional; when present it
+is the first line that is not blank or a `#` comment, and its second column
+names the table. Numeric values are compared as numbers, so `3` and `3.0` are
+the same level.
 
 ## Example output
 
