@@ -1,0 +1,47 @@
+{
+  "name": "k6-server-timing",
+  "version": "0.1.0",
+  "description": "Break k6 response times into app, DB and upstream time using the W3C Server-Timing header, and report percentiles per timing, route and load phase",
+  "type": "module",
+  "types": "k6/index.d.ts",
+  "exports": {
+    "./k6": {
+      "types": "./k6/index.d.ts",
+      "default": "./k6/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "k6-server-timing": "bin/k6-server-timing.js"
+  },
+  "files": [
+    "k6",
+    "lib",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "k6",
+    "server-timing",
+    "load-testing",
+    "performance",
+    "latency",
+    "percentiles",
+    "observability"
+  ],
+  "license": "MIT",
+  "author": "Sara Tavares",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stavares843/k6-server-timing.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --import ./tests/helpers/register-k6-stubs.js --test tests/unit/*.test.js tests/integration/*.test.js",
+    "test:unit": "node --import ./tests/helpers/register-k6-stubs.js --test tests/unit/*.test.js",
+    "test:integration": "node --test tests/integration/*.test.js"
+  }
+}

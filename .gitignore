@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.DS_Store
+.env
+.tmp/
+# a global ignore rule for a local k6 binary must not hide the module
+!k6/
