@@ -515,3 +515,184 @@ export function tagPhase(config) {
   else if (vu && vu.tags) vu.tags[tagName] = phase;
   return phase;
 }
+
+// ---------------------------------------------------------------------------
+// End-of-test summary
+// ---------------------------------------------------------------------------
+//
+// handleSummary(data) only receives aggregates: one entry per metric, plus
+// one per submetric that a threshold names. A split by route or group has to
+// be asked for up front, so serverTimingThresholds() writes threshold keys
+// with empty criteria (they never fail, they only create submetrics) and
+// withServerTimingSummary() adds them, plus the percentiles, to options.
+
+export var SUMMARY_TREND_STATS = ['avg', 'min', 'med', 'max', 'p(50)', 'p(90)', 'p(95)', 'p(99)', 'count'];
+
+/**
+ * Threshold keys that make k6 keep server_timing per timing name, and per
+ * timing name x route (`name` tag) and x group, for handleSummary.
+ *   cfg { names: ['app','db'], routes: ['GET /users/:id'], groups: ['::checkout'] }
+ * Tag values cannot contain "," or "}" (k6 submetric syntax).
+ */
+export function serverTimingThresholds(cfg) {
+  var c = cfg || {};
+  var names = c.names || [];
+  var out = {};
+  for (var i = 0; i < names.length; i++) {
+    var n = names[i];
+    out[METRIC_NAME + '{' + TIMING_TAG + ':' + n + '}'] = [];
+    var routes = c.routes || [];
+    for (var r = 0; r < routes.length; r++) out[METRIC_NAME + '{' + TIMING_TAG + ':' + n + ',name:' + routes[r] + '}'] = [];
+    var groups = c.groups || [];
+    for (var g = 0; g < groups.length; g++) out[METRIC_NAME + '{' + TIMING_TAG + ':' + n + ',group:' + groups[g] + '}'] = [];
+  }
+  return out;
+}
+
+/**
+ * Returns a copy of k6 options with the submetric thresholds above merged in
+ * and summaryTrendStats set to include p(50), p(90), p(95), p(99) and max.
+ * Existing thresholds win.
+ */
+export function withServerTimingSummary(options, cfg) {
+  var o = {};
+  var src = options || {};
+  var keys = Object.keys(src);
+  for (var i = 0; i < keys.length; i++) o[keys[i]] = src[keys[i]];
+  var th = serverTimingThresholds(cfg);
+  var merged = {};
+  var tk = Object.keys(th);
+  for (var j = 0; j < tk.length; j++) merged[tk[j]] = th[tk[j]];
+  var existing = src.thresholds || {};
+  var ek = Object.keys(existing);
+  for (var k = 0; k < ek.length; k++) merged[ek[k]] = existing[ek[k]];
+  o.thresholds = merged;
+  var stats = (src.summaryTrendStats || []).slice();
+  for (var s = 0; s < SUMMARY_TREND_STATS.length; s++) {
+    if (stats.indexOf(SUMMARY_TREND_STATS[s]) === -1) stats.push(SUMMARY_TREND_STATS[s]);
+  }
+  o.summaryTrendStats = stats;
+  return o;
+}
+
+/** Splits "metric{a:1,b:2}" into { base: 'metric', tags: { a: '1', b: '2' } }. */
+export function parseMetricKey(key) {
+  var open = key.indexOf('{');
+  if (open === -1 || key.charAt(key.length - 1) !== '}') return { base: key, tags: {} };
+  var tags = {};
+  var parts = key.slice(open + 1, -1).split(',');
+  for (var i = 0; i < parts.length; i++) {
+    var colon = parts[i].indexOf(':');
+    if (colon === -1) continue;
+    tags[parts[i].slice(0, colon).trim()] = parts[i].slice(colon + 1).trim();
+  }
+  return { base: key.slice(0, open), tags: tags };
+}
+
+function fmtMs(v) {
+  return typeof v === 'number' && isFinite(v) ? v.toFixed(2) : '-';
+}
+
+function pad(s, w, right) {
+  s = String(s);
+  while (s.length < w) s = right ? ' ' + s : s + ' ';
+  return s;
+}
+
+/**
+ * Collects summary rows: [{ timing, group, name, count, p50, p90, p95, p99, max }]
+ * from server_timing{timing:...} submetrics and per-name Trends.
+ */
+export function serverTimingSummaryRows(data, options) {
+  var opts = options || {};
+  var prefix = opts.prefix !== undefined ? opts.prefix : DEFAULT_PREFIX;
+  var metrics = (data && data.metrics) || {};
+  var byKey = {};
+  var keys = Object.keys(metrics).sort();
+  for (var i = 0; i < keys.length; i++) {
+    var parsed = parseMetricKey(keys[i]);
+    var timing;
+    var fromGeneric = false;
+    if (parsed.base === METRIC_NAME) {
+      if (!parsed.tags[TIMING_TAG]) continue;
+      timing = parsed.tags[TIMING_TAG];
+      fromGeneric = true;
+    } else if (parsed.base.indexOf(prefix) === 0 && parsed.base !== MISSING_METRIC_NAME) {
+      timing = parsed.base.slice(prefix.length);
+    } else {
+      continue;
+    }
+    var m = metrics[keys[i]];
+    if (!m || m.type !== 'trend' || !m.values) continue;
+    var v = m.values;
+    var row = {
+      timing: timing,
+      group: parsed.tags.group !== undefined ? parsed.tags.group : '(all)',
+      name: parsed.tags.name !== undefined ? parsed.tags.name : '(all)',
+      count: v.count,
+      p50: v['p(50)'] !== undefined ? v['p(50)'] : v.med,
+      p90: v['p(90)'],
+      p95: v['p(95)'],
+      p99: v['p(99)'],
+      max: v.max,
+    };
+    var id = row.timing + '\u0000' + row.group + '\u0000' + row.name;
+    if (!byKey[id] || fromGeneric) byKey[id] = row;
+  }
+  var rows = [];
+  var ids = Object.keys(byKey);
+  for (var k = 0; k < ids.length; k++) rows.push(byKey[ids[k]]);
+  rows.sort(function (a, b) {
+    if (a.timing !== b.timing) return a.timing < b.timing ? -1 : 1;
+    if (a.group !== b.group) return a.group === '(all)' ? -1 : b.group === '(all)' ? 1 : a.group < b.group ? -1 : 1;
+    if (a.name !== b.name) return a.name === '(all)' ? -1 : b.name === '(all)' ? 1 : a.name < b.name ? -1 : 1;
+    return 0;
+  });
+  return rows;
+}
+
+/**
+ * Plain-text table of Server-Timing percentiles for handleSummary:
+ *
+ *   export function handleSummary(data) {
+ *     return { stdout: serverTimingTextSummary(data) };
+ *   }
+ */
+export function serverTimingTextSummary(data, options) {
+  var rows = serverTimingSummaryRows(data, options);
+  var header = ['timing', 'group', 'name', 'count', 'p50', 'p90', 'p95', 'p99', 'max'];
+  var numeric = { count: 1, p50: 1, p90: 1, p95: 1, p99: 1, max: 1 };
+  var cells = [header];
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    cells.push([
+      r.timing,
+      r.group === '' ? '(root)' : r.group,
+      r.name,
+      r.count === undefined ? '-' : String(r.count),
+      fmtMs(r.p50),
+      fmtMs(r.p90),
+      fmtMs(r.p95),
+      fmtMs(r.p99),
+      fmtMs(r.max),
+    ]);
+  }
+  var widths = [];
+  for (var c = 0; c < header.length; c++) {
+    var w = 0;
+    for (var j = 0; j < cells.length; j++) if (cells[j][c].length > w) w = cells[j][c].length;
+    widths.push(w);
+  }
+  var lines = ['Server-Timing (ms)'];
+  for (var l = 0; l < cells.length; l++) {
+    var parts = [];
+    for (var c2 = 0; c2 < header.length; c2++) parts.push(pad(cells[l][c2], widths[c2], numeric[header[c2]] === 1));
+    lines.push('  ' + parts.join('  ').replace(/\s+$/, ''));
+  }
+  if (rows.length === 0) lines.push('  no server_timing samples (call trackServerTiming(res) after each request)');
+  var missing = data && data.metrics && data.metrics[MISSING_METRIC_NAME];
+  if (missing && missing.values && typeof missing.values.rate === 'number') {
+    lines.push('  responses without Server-Timing: ' + (missing.values.rate * 100).toFixed(2) + '%');
+  }
+  return lines.join('\n') + '\n';
+}
