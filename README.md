@@ -274,6 +274,7 @@ npx k6-server-timing report results.csv --md report.md --json report.json
 | `--exclude-phase <name>` | Phases to leave out, repeatable or comma separated. Default `warmup`; `none` keeps everything. |
 | `--warmup <duration>` | Also leave out the first `30s`, `2m`, ... counted from the first load sample. |
 | `--route-tag <tag>` | Tag that names the route. Default `name`. |
+| `--max-routes <n>` | Distinct routes to report, default 1000. Routes first seen after that are reported as `(other)`, with a warning. |
 | `--phase-tag`, `--timing-tag`, `--metric` | For non-default tag or metric names. |
 | `--no-total` | Leave `http_req_duration` out. |
 | `--compare <report.json>` | Show changes against an earlier `--json` report. |
@@ -373,8 +374,11 @@ With `--capacity instances.csv` (test fixtures, rows trimmed):
   that runs on every response, so requests you do not pass to it are not
   recorded.
 - **Pass the request's tags to it as well.** A k6 response does not expose
-  the tags of its request; without `tags.name` the full URL is used, which is
-  what k6 does too and is high cardinality for URLs with ids.
+  the tags of its request. Without `tags.name` the samples get no `name` tag
+  at all and a warning is logged once; the CLI reports them under `(none)`.
+  The URL is deliberately not used as a fallback: with ids in the path every
+  request would be a new tag value, which bloats every k6 output and the
+  report.
 - **Per-name Trends need their names up front** (init context). Names you did
   not list are still in `server_timing{timing:<name>}`.
 - **The `handleSummary` split needs routes and groups up front.**
@@ -387,10 +391,15 @@ With `--capacity instances.csv` (test fixtures, rows trimmed):
   header, or a failed request (status 0).
 - **Phases are computed at the start of each iteration.** An iteration that
   crosses a stage boundary keeps the phase it started in.
-- **The CLI keeps each kept sample's value in memory** for exact
-  percentiles: 16 bytes per sample (the per-phase group and the all-phases
-  roll-up), up to twice that while arrays grow. Ten million samples is
-  roughly 160 to 320 MB.
+- **CLI memory depends on samples and on cardinality.** Each kept sample's
+  value stays in memory for exact percentiles: 16 bytes per sample (the
+  per-phase group and the all-phases roll-up), up to twice that while arrays
+  grow, so ten million samples is roughly 160 to 320 MB. On top of that every
+  distinct route x timing x phase group costs about 0.5 to 1 KB even with a
+  single sample. A few dozen routes cost nothing worth measuring; a route tag
+  holding raw URLs with ids does: 100k distinct URLs measured about 880 MB.
+  That is why routes are capped at `--max-routes` (default 1000) and the rest
+  are reported as `(other)`.
 - **CSV output has 1 second timestamps** by default, which is the resolution
   of `--warmup` and `--capacity` on CSV input. k6 does not escape `&` or `=`
   inside `extra_tags` values. Prefer `--out json` when you can.

@@ -66,7 +66,7 @@ export interface MetricsOptions {
 export function createServerTimingMetrics(names: string[], options?: MetricsOptions): Record<string, MetricLike>;
 
 export interface TrackOptions {
-  /** Added to every sample. Defaults name to the request URL. */
+  /** Added to every sample. Pass `name`: without it samples have no route tag (the URL is never used). */
   tags?: Tags;
   /** Prefix used with createServerTimingMetrics. */
   prefix?: string;

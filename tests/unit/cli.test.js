@@ -139,3 +139,33 @@ test('the bin runs as a process', () => {
   assert.equal(help.status, 0);
   assert.match(help.stdout, /--exclude-phase/);
 });
+
+test('routes past --max-routes are folded into (other) with a warning', async () => {
+  const r = await buildReport(fixture('run.ndjson'), { maxRoutes: 1 });
+  assert.ok(row(r, 'db', 'GET /users/:id'));
+  assert.equal(row(r, 'db', 'POST /orders'), undefined);
+  const other = row(r, 'db', '(other)');
+  assert.equal(other.count, 47);
+  assert.ok(r.missingHeader.byRoute.some((m) => m.route === '(other)' && m.missing === 3));
+  assert.ok(r.samples.foldedRoutes > 0);
+  assert.equal(r.warnings.length, 1);
+  assert.match(r.warnings[0], /more than 1 distinct values of the "name" tag/);
+
+  const c = capture();
+  assert.equal(await run(['report', fixture('run.ndjson'), '--max-routes', '1'], c.io), 0);
+  assert.match(c.err, /warning: more than 1 distinct values/);
+  assert.match(c.out, /> Warning: more than 1 distinct/);
+  assert.match(c.out, /\| \(other\) \| db \| 47 \|/);
+
+  const quiet = await buildReport(fixture('run.ndjson'));
+  assert.deepEqual(quiet.warnings, []);
+  assert.equal(quiet.options.maxRoutes, 1000);
+});
+
+test('--max-routes must be a positive whole number', () => {
+  for (const bad of ['0', '1.5', 'many']) {
+    assert.throws(() => parseCli(['report', 'x.json', '--max-routes', bad]), /--max-routes must be/);
+    assert.throws(() => parseCli(['report', 'x.json', '--max-routes=-' + bad]), /--max-routes must be/);
+  }
+  assert.equal(parseCli(['report', 'x.json', '--max-routes', '5']).report.maxRoutes, 5);
+});

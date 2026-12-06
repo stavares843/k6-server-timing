@@ -268,6 +268,17 @@ export function createServerTimingMetrics(names, options) {
   return out;
 }
 
+var warnedNoName = false;
+
+function warnNoName() {
+  if (warnedNoName) return;
+  warnedNoName = true;
+  console.warn(
+    'k6-server-timing: trackServerTiming was called without tags.name, so its samples have no route. ' +
+      'Pass the same params you gave the request, e.g. trackServerTiming(res, { tags: { name: "GET /users/:id" } }).'
+  );
+}
+
 function copyTags(tags) {
   var out = {};
   if (tags) {
@@ -283,8 +294,11 @@ function copyTags(tags) {
  *   res      k6 http response
  *   options  { tags, prefix }
  *            tags    added to every sample. Pass the same `name` tag you gave
- *                    the request so timings and http_req_duration line up;
- *                    when absent, the request URL is used, as k6 does.
+ *                    the request so timings and http_req_duration line up.
+ *                    Without it the samples carry no name tag at all (and a
+ *                    warning is logged once): the request URL is not used,
+ *                    because URLs with ids make one tag value per id, which
+ *                    grows every output and the CLI without bound.
  *            prefix  prefix of the per-name metrics created with
  *                    createServerTimingMetrics (default "server_timing_").
  *
@@ -296,7 +310,7 @@ export function trackServerTiming(res, options) {
   var opts = options || {};
   var prefix = opts.prefix !== undefined ? opts.prefix : DEFAULT_PREFIX;
   var tags = copyTags(opts.tags);
-  if (tags.name === undefined && res && res.request && res.request.url) tags.name = res.request.url;
+  if (tags.name === undefined) warnNoName();
 
   var entries = parseServerTiming(getServerTimingHeader(res && res.headers));
   if (entries.length === 0) {

@@ -36,10 +36,23 @@ test('records every timing with a dur, tagged by name', () => {
   assert.deepEqual(state.metrics.get('server_timing_missing').samples, [{ value: 0, tags: { name: 'GET /users/:id' } }]);
 });
 
-test('defaults the name tag to the request URL', () => {
+test('without tags.name the URL is not used as the route, and a warning is logged once', () => {
   freshState();
-  trackServerTiming(res({ 'server-timing': 'db;dur=1' }, 'http://x/a'));
-  assert.equal(state.metrics.get('server_timing').samples[0].tags.name, 'http://x/a');
+  const warnings = [];
+  const warn = console.warn;
+  console.warn = (m) => warnings.push(m);
+  try {
+    trackServerTiming(res({ 'server-timing': 'db;dur=1' }, 'http://x/users/1?token=abc'));
+    trackServerTiming(res({ 'server-timing': 'db;dur=2' }, 'http://x/users/2'));
+  } finally {
+    console.warn = warn;
+  }
+  const samples = state.metrics.get('server_timing').samples;
+  assert.equal(samples.length, 2);
+  assert.ok(samples.every((s) => !('name' in s.tags)));
+  assert.ok(state.metrics.get('server_timing_missing').samples.every((s) => !('name' in s.tags)));
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /without tags\.name/);
 });
 
 test('a missing or empty header counts as missing', () => {
