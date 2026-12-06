@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      # No dependencies to install. k6 is not on this runner, so the
+      # integration test reports itself as skipped here.
+      - run: npm test
+
+  k6-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: grafana/setup-k6-action@v1
+      - run: k6 version
+      # REQUIRE_K6 turns a missing binary into a failure instead of a skip.
+      - run: npm run test:integration
+        env:
+          REQUIRE_K6: '1'
