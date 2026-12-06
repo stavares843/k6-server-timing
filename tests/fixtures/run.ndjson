@@ -1,0 +1,654 @@
+{"type":"Metric","data":{"name":"http_req_duration","type":"trend","contains":"time","thresholds":[],"submetrics":null},"metric":"http_req_duration"}
+{"type":"Metric","data":{"name":"server_timing","type":"trend","contains":"time","thresholds":[],"submetrics":null},"metric":"server_timing"}
+{"type":"Metric","data":{"name":"server_timing_db","type":"trend","contains":"time","thresholds":[],"submetrics":null},"metric":"server_timing_db"}
+{"type":"Metric","data":{"name":"server_timing_missing","type":"rate","contains":"time","thresholds":[],"submetrics":null},"metric":"server_timing_missing"}
+{"type":"Metric","data":{"name":"vus","type":"gauge","contains":"time","thresholds":[],"submetrics":null},"metric":"vus"}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:00.000123+00:00","value":415,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:00.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:00.000123+00:00","value":410,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:00.000123+00:00","value":102,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:00.000123+00:00","value":102,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:00.500123+00:00","value":455,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:00.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:00.500123+00:00","value":450,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:00.500123+00:00","value":120,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:00.500123+00:00","value":120,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:00.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:01.000123+00:00","value":416,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:01.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:01.000123+00:00","value":411,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:01.000123+00:00","value":103,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:01.000123+00:00","value":103,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:01.500123+00:00","value":456,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:01.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:01.500123+00:00","value":451,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:01.500123+00:00","value":121,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:01.500123+00:00","value":121,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:01.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:02.000123+00:00","value":417,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:02.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:02.000123+00:00","value":412,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:02.000123+00:00","value":104,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:02.000123+00:00","value":104,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:02.500123+00:00","value":457,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:02.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:02.500123+00:00","value":452,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:02.500123+00:00","value":122,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:02.500123+00:00","value":122,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:02.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:03.000123+00:00","value":418,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:03.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:03.000123+00:00","value":413,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:03.000123+00:00","value":105,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:03.000123+00:00","value":105,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:03.500123+00:00","value":458,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:03.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:03.500123+00:00","value":453,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:03.500123+00:00","value":123,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:03.500123+00:00","value":123,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:03.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:04.000123+00:00","value":419,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:04.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:04.000123+00:00","value":414,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:04.000123+00:00","value":106,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:04.000123+00:00","value":106,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:04.500123+00:00","value":459,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:04.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:04.500123+00:00","value":454,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:04.500123+00:00","value":124,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:04.500123+00:00","value":124,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:04.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:05.000123+00:00","value":420,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:05.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:05.000123+00:00","value":415,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:05.000123+00:00","value":102,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:05.000123+00:00","value":102,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:05.500123+00:00","value":460,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:05.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:05.500123+00:00","value":455,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:05.500123+00:00","value":125,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:05.500123+00:00","value":125,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:05.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:06.000123+00:00","value":421,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:06.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:06.000123+00:00","value":416,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:06.000123+00:00","value":103,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:06.000123+00:00","value":103,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:06.500123+00:00","value":461,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:06.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:06.500123+00:00","value":456,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:06.500123+00:00","value":126,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:06.500123+00:00","value":126,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:06.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:07.000123+00:00","value":422,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:07.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:07.000123+00:00","value":417,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:07.000123+00:00","value":104,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:07.000123+00:00","value":104,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:07.500123+00:00","value":462,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:07.500123+00:00","value":1,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:07.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:08.000123+00:00","value":423,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:08.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:08.000123+00:00","value":418,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:08.000123+00:00","value":105,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:08.000123+00:00","value":105,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:08.500123+00:00","value":463,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:08.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:08.500123+00:00","value":458,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:08.500123+00:00","value":128,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:08.500123+00:00","value":128,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:08.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:09.000123+00:00","value":424,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:09.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:09.000123+00:00","value":419,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:09.000123+00:00","value":106,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:09.000123+00:00","value":106,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"warmup"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:09.500123+00:00","value":464,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:09.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:09.500123+00:00","value":459,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:09.500123+00:00","value":129,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:09.500123+00:00","value":129,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"warmup"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:09.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:10.000123+00:00","value":15,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:10.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:10.000123+00:00","value":10,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:10.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:10.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:10.500123+00:00","value":65,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:10.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:10.500123+00:00","value":60,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:10.500123+00:00","value":20,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:10.500123+00:00","value":20,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:10.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:11.000123+00:00","value":16,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:11.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:11.000123+00:00","value":11,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:11.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:11.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:11.500123+00:00","value":66,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:11.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:11.500123+00:00","value":61,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:11.500123+00:00","value":21,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:11.500123+00:00","value":21,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:11.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:12.000123+00:00","value":17,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:12.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:12.000123+00:00","value":12,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:12.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:12.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:12.500123+00:00","value":67,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:12.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:12.500123+00:00","value":62,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:12.500123+00:00","value":22,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:12.500123+00:00","value":22,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:12.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:13.000123+00:00","value":18,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:13.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:13.000123+00:00","value":13,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:13.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:13.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:13.500123+00:00","value":68,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:13.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:13.500123+00:00","value":63,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:13.500123+00:00","value":23,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:13.500123+00:00","value":23,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:13.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:14.000123+00:00","value":19,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:14.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:14.000123+00:00","value":14,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:14.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:14.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:14.500123+00:00","value":69,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:14.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:14.500123+00:00","value":64,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:14.500123+00:00","value":24,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:14.500123+00:00","value":24,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:14.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:15.000123+00:00","value":20,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:15.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:15.000123+00:00","value":15,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:15.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:15.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:15.500123+00:00","value":70,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:15.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:15.500123+00:00","value":65,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:15.500123+00:00","value":25,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:15.500123+00:00","value":25,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:15.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:16.000123+00:00","value":21,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:16.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:16.000123+00:00","value":16,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:16.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:16.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:16.500123+00:00","value":71,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:16.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:16.500123+00:00","value":66,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:16.500123+00:00","value":26,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:16.500123+00:00","value":26,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:16.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:17.000123+00:00","value":22,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:17.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:17.000123+00:00","value":17,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:17.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:17.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:17.500123+00:00","value":72,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:17.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:17.500123+00:00","value":67,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:17.500123+00:00","value":27,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:17.500123+00:00","value":27,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:17.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:18.000123+00:00","value":23,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:18.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:18.000123+00:00","value":18,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:18.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:18.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:18.500123+00:00","value":73,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:18.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:18.500123+00:00","value":68,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:18.500123+00:00","value":28,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:18.500123+00:00","value":28,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:18.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:19.000123+00:00","value":24,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:19.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:19.000123+00:00","value":19,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:19.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:19.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-up"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:19.500123+00:00","value":74,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:19.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:19.500123+00:00","value":69,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:19.500123+00:00","value":29,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:19.500123+00:00","value":29,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-up"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:19.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:20.000123+00:00","value":15,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:20.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:20.000123+00:00","value":10,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:20.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:20.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:20.500123+00:00","value":55,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:20.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:20.500123+00:00","value":50,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:20.500123+00:00","value":20,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:20.500123+00:00","value":20,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:20.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:21.000123+00:00","value":16,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:21.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:21.000123+00:00","value":11,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:21.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:21.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:21.500123+00:00","value":56,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:21.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:21.500123+00:00","value":51,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:21.500123+00:00","value":21,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:21.500123+00:00","value":21,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:21.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:22.000123+00:00","value":17,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:22.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:22.000123+00:00","value":12,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:22.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:22.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:22.500123+00:00","value":57,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:22.500123+00:00","value":1,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:22.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:23.000123+00:00","value":18,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:23.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:23.000123+00:00","value":13,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:23.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:23.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:23.500123+00:00","value":58,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:23.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:23.500123+00:00","value":53,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:23.500123+00:00","value":23,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:23.500123+00:00","value":23,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:23.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:24.000123+00:00","value":19,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:24.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:24.000123+00:00","value":14,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:24.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:24.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:24.500123+00:00","value":59,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:24.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:24.500123+00:00","value":54,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:24.500123+00:00","value":24,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:24.500123+00:00","value":24,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:24.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:25.000123+00:00","value":20,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:25.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:25.000123+00:00","value":15,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:25.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:25.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:25.500123+00:00","value":60,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:25.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:25.500123+00:00","value":55,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:25.500123+00:00","value":25,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:25.500123+00:00","value":25,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:25.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:26.000123+00:00","value":21,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:26.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:26.000123+00:00","value":16,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:26.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:26.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:26.500123+00:00","value":61,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:26.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:26.500123+00:00","value":56,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:26.500123+00:00","value":26,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:26.500123+00:00","value":26,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:26.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:27.000123+00:00","value":22,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:27.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:27.000123+00:00","value":17,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:27.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:27.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:27.500123+00:00","value":62,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:27.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:27.500123+00:00","value":57,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:27.500123+00:00","value":27,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:27.500123+00:00","value":27,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:27.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:28.000123+00:00","value":23,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:28.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:28.000123+00:00","value":18,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:28.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:28.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:28.500123+00:00","value":63,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:28.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:28.500123+00:00","value":58,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:28.500123+00:00","value":28,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:28.500123+00:00","value":28,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:28.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:29.000123+00:00","value":24,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:29.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:29.000123+00:00","value":19,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:29.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:29.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:29.500123+00:00","value":64,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:29.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:29.500123+00:00","value":59,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:29.500123+00:00","value":29,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:29.500123+00:00","value":29,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:29.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:30.000123+00:00","value":15,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:30.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:30.000123+00:00","value":10,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:30.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:30.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:30.500123+00:00","value":65,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:30.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:30.500123+00:00","value":60,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:30.500123+00:00","value":20,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:30.500123+00:00","value":20,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:30.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:31.000123+00:00","value":16,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:31.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:31.000123+00:00","value":11,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:31.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:31.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:31.500123+00:00","value":66,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:31.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:31.500123+00:00","value":61,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:31.500123+00:00","value":21,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:31.500123+00:00","value":21,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:31.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:32.000123+00:00","value":17,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:32.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:32.000123+00:00","value":12,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:32.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:32.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:32.500123+00:00","value":67,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:32.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:32.500123+00:00","value":62,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:32.500123+00:00","value":22,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:32.500123+00:00","value":22,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:32.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:33.000123+00:00","value":18,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:33.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:33.000123+00:00","value":13,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:33.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:33.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:33.500123+00:00","value":68,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:33.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:33.500123+00:00","value":63,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:33.500123+00:00","value":23,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:33.500123+00:00","value":23,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:33.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:34.000123+00:00","value":19,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:34.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:34.000123+00:00","value":14,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:34.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:34.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:34.500123+00:00","value":69,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:34.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:34.500123+00:00","value":64,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:34.500123+00:00","value":24,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:34.500123+00:00","value":24,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:34.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:35.000123+00:00","value":20,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:35.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:35.000123+00:00","value":15,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:35.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:35.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:35.500123+00:00","value":70,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:35.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:35.500123+00:00","value":65,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:35.500123+00:00","value":25,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:35.500123+00:00","value":25,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:35.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:36.000123+00:00","value":21,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:36.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:36.000123+00:00","value":16,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:36.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:36.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:36.500123+00:00","value":71,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:36.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:36.500123+00:00","value":66,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:36.500123+00:00","value":26,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:36.500123+00:00","value":26,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:36.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:37.000123+00:00","value":22,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:37.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:37.000123+00:00","value":17,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:37.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:37.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:37.500123+00:00","value":72,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:37.500123+00:00","value":1,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:37.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:38.000123+00:00","value":23,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:38.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:38.000123+00:00","value":18,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:38.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:38.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:38.500123+00:00","value":73,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:38.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:38.500123+00:00","value":68,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:38.500123+00:00","value":28,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:38.500123+00:00","value":28,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:38.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:39.000123+00:00","value":24,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:39.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:39.000123+00:00","value":19,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:39.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:39.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:39.500123+00:00","value":74,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:39.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:39.500123+00:00","value":69,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:39.500123+00:00","value":29,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:39.500123+00:00","value":29,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:39.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:40.000123+00:00","value":15,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:40.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:40.000123+00:00","value":10,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:40.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:40.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:40.500123+00:00","value":55,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:40.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:40.500123+00:00","value":50,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:40.500123+00:00","value":20,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:40.500123+00:00","value":20,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:40.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:41.000123+00:00","value":16,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:41.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:41.000123+00:00","value":11,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:41.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:41.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:41.500123+00:00","value":56,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:41.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:41.500123+00:00","value":51,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:41.500123+00:00","value":21,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:41.500123+00:00","value":21,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:41.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:42.000123+00:00","value":17,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:42.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:42.000123+00:00","value":12,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:42.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:42.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:42.500123+00:00","value":57,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:42.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:42.500123+00:00","value":52,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:42.500123+00:00","value":22,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:42.500123+00:00","value":22,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:42.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:43.000123+00:00","value":18,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:43.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:43.000123+00:00","value":13,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:43.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:43.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:43.500123+00:00","value":58,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:43.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:43.500123+00:00","value":53,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:43.500123+00:00","value":23,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:43.500123+00:00","value":23,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:43.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:44.000123+00:00","value":19,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:44.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:44.000123+00:00","value":14,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:44.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:44.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:44.500123+00:00","value":59,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:44.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:44.500123+00:00","value":54,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:44.500123+00:00","value":24,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:44.500123+00:00","value":24,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:44.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:45.000123+00:00","value":20,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:45.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:45.000123+00:00","value":15,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:45.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:45.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:45.500123+00:00","value":60,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:45.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:45.500123+00:00","value":55,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:45.500123+00:00","value":25,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:45.500123+00:00","value":25,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:45.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:46.000123+00:00","value":21,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:46.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:46.000123+00:00","value":16,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:46.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:46.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:46.500123+00:00","value":61,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:46.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:46.500123+00:00","value":56,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:46.500123+00:00","value":26,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:46.500123+00:00","value":26,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:46.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:47.000123+00:00","value":22,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:47.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:47.000123+00:00","value":17,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:47.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:47.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:47.500123+00:00","value":62,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:47.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:47.500123+00:00","value":57,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:47.500123+00:00","value":27,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:47.500123+00:00","value":27,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:47.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:48.000123+00:00","value":23,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:48.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:48.000123+00:00","value":18,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:48.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:48.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:48.500123+00:00","value":63,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:48.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:48.500123+00:00","value":58,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:48.500123+00:00","value":28,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:48.500123+00:00","value":28,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:48.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:49.000123+00:00","value":24,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:49.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:49.000123+00:00","value":19,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:49.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:49.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"sustain"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:49.500123+00:00","value":64,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:49.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:49.500123+00:00","value":59,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:49.500123+00:00","value":29,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:49.500123+00:00","value":29,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"sustain"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:49.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:50.000123+00:00","value":15,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:50.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:50.000123+00:00","value":10,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:50.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:50.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:50.500123+00:00","value":65,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:50.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:50.500123+00:00","value":60,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:50.500123+00:00","value":20,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:50.500123+00:00","value":20,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:50.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:51.000123+00:00","value":16,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:51.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:51.000123+00:00","value":11,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:51.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:51.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:51.500123+00:00","value":66,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:51.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:51.500123+00:00","value":61,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:51.500123+00:00","value":21,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:51.500123+00:00","value":21,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:51.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:52.000123+00:00","value":17,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:52.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:52.000123+00:00","value":12,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:52.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:52.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:52.500123+00:00","value":67,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:52.500123+00:00","value":1,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:52.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:53.000123+00:00","value":18,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:53.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:53.000123+00:00","value":13,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:53.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:53.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:53.500123+00:00","value":68,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:53.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:53.500123+00:00","value":63,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:53.500123+00:00","value":23,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:53.500123+00:00","value":23,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:53.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:54.000123+00:00","value":19,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:54.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:54.000123+00:00","value":14,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:54.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:54.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:54.500123+00:00","value":69,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:54.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:54.500123+00:00","value":64,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:54.500123+00:00","value":24,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:54.500123+00:00","value":24,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:54.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:55.000123+00:00","value":20,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:55.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:55.000123+00:00","value":15,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:55.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:55.000123+00:00","value":2,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:55.500123+00:00","value":70,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:55.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:55.500123+00:00","value":65,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:55.500123+00:00","value":25,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:55.500123+00:00","value":25,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:55.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:56.000123+00:00","value":21,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:56.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:56.000123+00:00","value":16,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:56.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:56.000123+00:00","value":3,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:56.500123+00:00","value":71,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:56.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:56.500123+00:00","value":66,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:56.500123+00:00","value":26,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:56.500123+00:00","value":26,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:56.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:57.000123+00:00","value":22,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:57.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:57.000123+00:00","value":17,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:57.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:57.000123+00:00","value":4,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:57.500123+00:00","value":72,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:57.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:57.500123+00:00","value":67,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:57.500123+00:00","value":27,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:57.500123+00:00","value":27,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:57.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:58.000123+00:00","value":23,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:58.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:58.000123+00:00","value":18,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:58.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:58.000123+00:00","value":5,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:58.500123+00:00","value":73,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:58.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:58.500123+00:00","value":68,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:58.500123+00:00","value":28,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:58.500123+00:00","value":28,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:58.000123+00:00","value":5,"tags":{}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:59.000123+00:00","value":24,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","method":"GET","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:59.000123+00:00","value":0,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:59.000123+00:00","value":19,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:59.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:59.000123+00:00","value":6,"tags":{"name":"GET /users/:id","group":"","scenario":"default","phase":"ramp-down"}}}
+{"metric":"http_req_duration","type":"Point","data":{"time":"2026-01-01T00:00:59.500123+00:00","value":74,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","method":"POST","status":"200"}}}
+{"metric":"server_timing_missing","type":"Point","data":{"time":"2026-01-01T00:00:59.500123+00:00","value":0,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:59.500123+00:00","value":69,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"app"}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01-01T00:00:59.500123+00:00","value":29,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down","timing":"db"}}}
+{"metric":"server_timing_db","type":"Point","data":{"time":"2026-01-01T00:00:59.500123+00:00","value":29,"tags":{"name":"POST /orders","group":"::checkout","scenario":"default","phase":"ramp-down"}}}
+{"metric":"vus","type":"Point","data":{"time":"2026-01-01T00:00:59.000123+00:00","value":5,"tags":{}}}
+{"metric":"server_timing","type":"Point","data":{"time":"2026-01
