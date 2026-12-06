@@ -40,6 +40,7 @@
   "scripts": {
     "prebuild": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
     "pretest": "npm run build",
     "test": "node --import tsx --import ./tests/helpers/register-k6-stubs.ts --test tests/unit/*.test.ts tests/integration/*.test.ts",
     "pretest:unit": "npm run build",
