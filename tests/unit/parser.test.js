@@ -84,6 +84,19 @@ test('unparseable dur becomes 0, partial number keeps its prefix', () => {
   assert.equal(parseServerTiming('a;dur="7.5"')[0].duration, 7.5);
 });
 
+test('validDuration tells a real 0 from a dur that did not parse', () => {
+  const valid = (h) => parseServerTiming(h).map((m) => [m.name, m.duration, m.validDuration]);
+  assert.deepEqual(valid('a;dur=0, b;dur=abc, c;dur=, d;dur, e;desc=x, f;dur=12ms, g;dur=""'), [
+    ['a', 0, true],
+    ['b', 0, false],
+    ['c', 0, false],
+    ['d', 0, false],
+    ['e', 0, false],
+    ['f', 12, true],
+    ['g', 0, false],
+  ]);
+});
+
 test('unknown params are kept, params without a value are empty', () => {
   const [m] = parseServerTiming('cache;hit;region=eu');
   assert.deepEqual(m.params, { hit: '', region: 'eu' });

@@ -54,7 +54,7 @@ function startServer() {
         if (mode === 'each') q.forEach((v) => emit('q', v));
         else if (mode === 'max') emit('q', Math.max(...q));
         else emit('q', round3(q[0] + q[1] + q[2]));
-        res.setHeader('Server-Timing', [`q;dur=${q[0]}, app;dur=1`, `q;dur=${q[1]}, q;dur=${q[2]}`]);
+        res.setHeader('Server-Timing', [`q;dur=${q[0]}, app;dur=1`, `q;dur=${q[1]}, q;dur=${q[2]}, bad;dur=`]);
       } else if (req.url === '/orders') {
         const app = round3(20 + Math.random() * 60);
         const api = round3(10 + Math.random() * 30);
@@ -124,6 +124,10 @@ test('real k6 run: metrics, summary and CLI report agree', { skip, timeout: 1200
   assert.equal(count('sum'), reqs, 'one q sample per request when summed');
   assert.equal(count('max'), reqs, 'one q sample per request with max');
   assert.equal(count('each'), 3 * reqs, 'one q sample per entry with each');
+  assert.ok(!st.some((s) => s.tags.timing === 'bad'), 'an empty dur is not recorded as 0');
+  const invalid = await points(json, 'server_timing_invalid');
+  assert.equal(invalid.length, 3 * reqs);
+  assert.ok(invalid.every((s) => s.tags.timing === 'bad' && s.value === 1));
   const searchApp = st.filter((s) => s.tags.timing === 'app' && s.tags.name.startsWith('GET /search'));
   assert.ok(searchApp.length === 3 * reqs && searchApp.every((s) => s.value === 1));
 

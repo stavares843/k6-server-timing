@@ -190,8 +190,8 @@ copy it locally) and append this table.
 
 | Function | What it does |
 | --- | --- |
-| `parseServerTiming(value)` | Parses a header value, or an array of header lines, into `{ name, duration, description, hasDuration, params }[]`. Never throws. |
-| `trackServerTiming(res, { tags, prefix, repeated })` | Records one sample per timing name that has a `dur` into `server_timing{timing:<name>}` (and the per-name Trend if one exists), and `server_timing_missing` (1 or 0). Returns the entries. |
+| `parseServerTiming(value)` | Parses a header value, or an array of header lines, into `{ name, duration, description, hasDuration, validDuration, params }[]`. Never throws. |
+| `trackServerTiming(res, { tags, prefix, repeated })` | Records one sample per timing name that has a `dur` into `server_timing{timing:<name>}` (and the per-name Trend if one exists), `server_timing_missing` (1 or 0), and `server_timing_invalid` for each entry with a bad `dur`. Returns the entries. |
 | `createServerTimingMetrics(names, { prefix })` | Init context only. One Trend per name, `server_timing_<name>`. |
 | `requireServerTiming(url, params, { names, method, body })` | For `setup()`. One request; `exec.test.abort()` with a clear message if the header is absent or lacks a name. k6 exits with code 108. |
 | `tagPhase(config)` / `currentPhase(config)` | Sets (or returns) the VU's `phase` tag: `warmup`, `ramp-up`, `sustain`, `ramp-down`. |
@@ -202,8 +202,12 @@ copy it locally) and append this table.
 Parsing follows the spec: entries are split on commas outside quoted
 strings; `desc` may be quoted with `\"` escapes; parameter names are
 case-insensitive and only their first occurrence counts; a missing `dur` is
-`0` with `hasDuration: false`; a `dur` that is not a number is `0`; a
-malformed entry is skipped and parsing resumes at the next comma. k6 joins
+`0` with `hasDuration: false`; a `dur` that is empty or not a number is `0`
+with `validDuration: false`; a malformed entry is skipped and parsing resumes
+at the next comma. `trackServerTiming` does not record an entry whose `dur`
+is empty, not a number or negative: it adds 1 to the
+`server_timing_invalid{timing:<name>}` Counter instead, so a broken
+instrumentation shows up as a count rather than as fast 0 ms samples. k6 joins
 repeated response headers with `", "`, which is the header's own list
 separator, so two `Server-Timing` lines parse the same as one.
 

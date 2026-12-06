@@ -11,7 +11,7 @@
 
 import http from 'k6/http';
 import exec from 'k6/execution';
-import { Trend, Rate } from 'k6/metrics';
+import { Trend, Rate, Counter } from 'k6/metrics';
 
 // ---------------------------------------------------------------------------
 // Parser
@@ -96,14 +96,15 @@ Cursor.prototype.skipToNextMetric = function () {
 function parseDur(value) {
   // The spec converts dur with the HTML rules for floating-point numbers and
   // uses 0 when that fails. parseFloat follows the same leading-prefix rule.
+  // NaN means it failed, so the caller can tell a real 0 from a bad value.
   var n = parseFloat(value);
-  return isFinite(n) ? n : 0;
+  return isFinite(n) ? n : NaN;
 }
 
 function parseOneMetric(cur) {
   var name = cur.token();
   if (!name) return null;
-  var metric = { name: name, duration: 0, description: '', hasDuration: false, params: {} };
+  var metric = { name: name, duration: 0, description: '', hasDuration: false, validDuration: false, params: {} };
   var sawDesc = false;
   for (;;) {
     cur.skipOWS();
@@ -129,8 +130,10 @@ function parseOneMetric(cur) {
     if (Object.prototype.hasOwnProperty.call(metric.params, pname)) continue;
     metric.params[pname] = value;
     if (pname === 'dur') {
-      metric.duration = parseDur(value);
+      var d = parseDur(value);
       metric.hasDuration = true;
+      metric.validDuration = !isNaN(d);
+      metric.duration = metric.validDuration ? d : 0;
     } else if (pname === 'desc' && !sawDesc) {
       metric.description = value;
       sawDesc = true;
@@ -145,9 +148,11 @@ function parseOneMetric(cur) {
  * value. k6 joins repeated response headers with ", ", which is also the list
  * separator of the header, so the joined value parses the same as the lines.
  *
- * Each entry: { name, duration, description, hasDuration, params }.
+ * Each entry: { name, duration, description, hasDuration, validDuration, params }.
  * duration is 0 and hasDuration false when no dur param was sent, matching
- * the browser PerformanceServerTiming defaults. Parameter names are compared
+ * the browser PerformanceServerTiming defaults. A dur that is empty or not a
+ * number is also 0, as the spec says, but with validDuration false, so a
+ * caller can tell it from a real 0. Parameter names are compared
  * case-insensitively and stored lowercased. Malformed entries are skipped;
  * the function never throws.
  */
@@ -204,7 +209,7 @@ export function getServerTimingHeader(headers) {
 // k6 only lets scripts create metrics in the init context (module top level);
 // `new Trend()` inside the default function throws "metrics must be declared
 // in the init context". A timing name first seen in a response is therefore
-// too late to get a metric of its own. Two metrics are created here, at import
+// too late to get a metric of its own. Three metrics are created here, at import
 // time, which is init context:
 //
 //   server_timing          Trend, one sample per timing entry, tagged
@@ -212,6 +217,8 @@ export function getServerTimingHeader(headers) {
 //                          nobody listed up front.
 //   server_timing_missing  Rate, 1 for a response with no usable header,
 //                          0 otherwise.
+//   server_timing_invalid  Counter of entries whose dur was empty, not a
+//                          number or negative. They are not recorded.
 //
 // createServerTimingMetrics(['app', 'db']) can add one Trend per known name
 // (server_timing_app, server_timing_db), which shows up in the default k6
@@ -219,11 +226,13 @@ export function getServerTimingHeader(headers) {
 
 export var METRIC_NAME = 'server_timing';
 export var MISSING_METRIC_NAME = 'server_timing_missing';
+export var INVALID_METRIC_NAME = 'server_timing_invalid';
 export var TIMING_TAG = 'timing';
 export var DEFAULT_PREFIX = 'server_timing_';
 
 export var serverTimingTrend = new Trend(METRIC_NAME, true);
 export var serverTimingMissing = new Rate(MISSING_METRIC_NAME);
+export var serverTimingInvalid = new Counter(INVALID_METRIC_NAME);
 
 var registered = {};
 
@@ -249,7 +258,7 @@ export function createServerTimingMetrics(names, options) {
     if (!/^[A-Za-z_][A-Za-z0-9_]{0,127}$/.test(full)) {
       throw new Error('k6-server-timing: "' + full + '" is not a valid k6 metric name');
     }
-    if (full === METRIC_NAME || full === MISSING_METRIC_NAME) {
+    if (full === METRIC_NAME || full === MISSING_METRIC_NAME || full === INVALID_METRIC_NAME) {
       throw new Error('k6-server-timing: timing "' + names[i] + '" would reuse the built-in metric ' + full + '; pass a different prefix');
     }
     var trend;
@@ -311,7 +320,9 @@ function copyTags(tags) {
  * One sample per timing name (see repeated) goes to
  * server_timing{timing:<name>}, and also to the per-name Trend when one was
  * created. Entries without dur (for example cache;desc=hit) are returned but
- * not recorded. Returns the parsed entries, one per entry as sent.
+ * not recorded. Entries whose dur is empty, not a number or negative are not
+ * recorded either; each adds 1 to server_timing_invalid{timing:<name>}.
+ * Returns the parsed entries, one per entry as sent.
  */
 export var REPEATED_MODES = ['sum', 'max', 'each'];
 
@@ -354,7 +365,13 @@ export function trackServerTiming(res, options) {
   var timed = [];
   for (var i = 0; i < entries.length; i++) {
     var e = entries[i];
-    if (!e.hasDuration || !isFinite(e.duration) || e.duration < 0) continue;
+    if (!e.hasDuration) continue;
+    if (!e.validDuration || !isFinite(e.duration) || e.duration < 0) {
+      var badTags = copyTags(tags);
+      badTags[TIMING_TAG] = e.name;
+      serverTimingInvalid.add(1, badTags);
+      continue;
+    }
     timed.push(e);
   }
   var samples = combineRepeated(timed, repeated);

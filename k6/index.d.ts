@@ -11,6 +11,8 @@ export interface ServerTimingEntry {
   description: string;
   /** Whether a dur parameter was present. */
   hasDuration: boolean;
+  /** Whether dur was present and parsed as a number (false for "dur=" or "dur=abc"). */
+  validDuration: boolean;
   /** Every parameter, first occurrence wins, names lowercased. */
   params: Record<string, string>;
 }
@@ -43,6 +45,7 @@ export function getServerTimingHeader(headers: Record<string, string | string[]>
 
 export const METRIC_NAME: 'server_timing';
 export const MISSING_METRIC_NAME: 'server_timing_missing';
+export const INVALID_METRIC_NAME: 'server_timing_invalid';
 export const TIMING_TAG: 'timing';
 export const DEFAULT_PREFIX: 'server_timing_';
 
@@ -50,6 +53,8 @@ export const DEFAULT_PREFIX: 'server_timing_';
 export const serverTimingTrend: MetricLike;
 /** Rate `server_timing_missing`: 1 when a response had no usable header. */
 export const serverTimingMissing: MetricLike;
+/** Counter `server_timing_invalid`: entries with an empty, non-numeric or negative dur, tagged timing=<name>. */
+export const serverTimingInvalid: MetricLike;
 
 /** Metric name used for a timing's own Trend: prefix + name with [^A-Za-z0-9_] replaced by _. */
 export function metricNameFor(timingName: string, prefix?: string): string;

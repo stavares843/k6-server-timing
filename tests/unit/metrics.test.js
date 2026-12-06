@@ -21,6 +21,7 @@ test('built-in metrics are created at import time', () => {
   assert.equal(builtIns.get('server_timing').type, 'trend');
   assert.equal(builtIns.get('server_timing').isTime, true);
   assert.equal(builtIns.get('server_timing_missing').type, 'rate');
+  assert.equal(builtIns.get('server_timing_invalid').type, 'counter');
 });
 
 test('records every timing with a dur, tagged by name', () => {
@@ -100,6 +101,7 @@ test('creating metrics outside init context explains what to do', () => {
 test('rejects names that collide with the built-in metrics or are invalid', () => {
   freshState();
   assert.throws(() => createServerTimingMetrics(['missing']), /built-in metric/);
+  assert.throws(() => createServerTimingMetrics(['invalid']), /built-in metric/);
   assert.throws(() => createServerTimingMetrics(['x'], { prefix: '1' }), /not a valid k6 metric name/);
   assert.throws(() => createServerTimingMetrics('db'), /array/);
 });
@@ -109,10 +111,25 @@ test('metric names are sanitised', () => {
   assert.equal(metricNameFor('a b', 'p_'), 'p_a_b');
 });
 
-test('negative durations are not recorded', () => {
+test('negative durations are not recorded, and are counted as invalid', () => {
   freshState();
   trackServerTiming(res({ 'Server-Timing': 'a;dur=-1, c;dur=3' }));
   assert.deepEqual(state.metrics.get('server_timing').samples.map((s) => s.value), [3]);
+  assert.deepEqual(state.metrics.get('server_timing_invalid').samples, [{ value: 1, tags: { timing: 'a' } }]);
+});
+
+test('an empty or non-numeric dur is counted as invalid, not recorded as 0', () => {
+  freshState();
+  trackServerTiming(res({ 'Server-Timing': 'db;dur=, db;dur=4, app;dur=abc, app;dur=0, cache;desc=hit' }), { tags: { name: 'r' } });
+  assert.deepEqual(
+    state.metrics.get('server_timing').samples.map((s) => [s.tags.timing, s.value]),
+    [['db', 4], ['app', 0]]
+  );
+  assert.deepEqual(state.metrics.get('server_timing_invalid').samples, [
+    { value: 1, tags: { name: 'r', timing: 'db' } },
+    { value: 1, tags: { name: 'r', timing: 'app' } },
+  ]);
+  assert.deepEqual(state.metrics.get('server_timing_missing').samples.map((s) => s.value), [0]);
 });
 
 test('a repeated name is summed per response by default', () => {
