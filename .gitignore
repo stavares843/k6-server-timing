@@ -5,3 +5,4 @@ node_modules/
 .tmp/
 # a global ignore rule for a local k6 binary must not hide the module
 !k6/
+dist/
