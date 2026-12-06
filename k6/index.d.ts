@@ -73,7 +73,11 @@ export function createServerTimingMetrics(names: string[], options?: MetricsOpti
 export interface TrackOptions {
   /** Added to every sample. Pass `name`: without it samples have no route tag (the URL is never used). */
   tags?: Tags;
-  /** Prefix used with createServerTimingMetrics. */
+  /**
+   * Not needed: per-name Trends are found by timing name whatever prefix they
+   * were created with. Accepted and ignored.
+   * @deprecated
+   */
   prefix?: string;
   /**
    * A name repeated in one response ("db;dur=1, db;dur=2"): 'sum' (default)

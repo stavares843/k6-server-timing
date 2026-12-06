@@ -163,3 +163,16 @@ test('repeated: unknown mode is refused', () => {
   freshState();
   assert.throws(() => trackServerTiming(res({ 'Server-Timing': 'db;dur=1' }), { repeated: 'avg' }), /repeated must be one of sum, max, each/);
 });
+
+test('per-name trends with a custom prefix are fed without passing the prefix again', () => {
+  freshState();
+  const { db } = createServerTimingMetrics(['db', 'ext-api'], { prefix: 'st_' });
+  assert.ok(state.metrics.get('st_ext_api'));
+  state.initContext = false;
+  trackServerTiming(res({ 'Server-Timing': 'db;dur=2, ext-api;dur=7' }), { tags: { name: 'r' } });
+  assert.deepEqual(db.samples, [{ value: 2, tags: { name: 'r' } }]);
+  assert.deepEqual(state.metrics.get('st_ext_api').samples, [{ value: 7, tags: { name: 'r' } }]);
+  // a mismatched prefix passed by an older script is ignored, not a miss
+  trackServerTiming(res({ 'Server-Timing': 'db;dur=3' }), { tags: { name: 'r' }, prefix: 'other_' });
+  assert.deepEqual(db.samples.map((s) => s.value), [2, 3]);
+});

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  createServerTimingMetrics,
   serverTimingThresholds,
   withServerTimingSummary,
   parseMetricKey,
@@ -92,4 +93,24 @@ test('rows without samples are left out, sanitised per-name duplicates merge', (
     },
   });
   assert.deepEqual(rows.map((r) => [r.timing, r.name]), [['ext-api', '(all)']]);
+});
+
+test('summary rows find per-name trends made with a custom prefix, under their listed name', () => {
+  createServerTimingMetrics(['db', 'ext-api'], { prefix: 'st_' });
+  const rows = serverTimingSummaryRows({
+    metrics: {
+      st_db: trend(2),
+      'st_db{name:GET /a}': trend(3),
+      st_ext_api: trend(5),
+      server_timing_invalid: { type: 'counter', values: { count: 4, rate: 1 } },
+    },
+  });
+  assert.deepEqual(
+    rows.map((r) => [r.timing, r.name, r.p50]),
+    [
+      ['db', '(all)', 2],
+      ['db', 'GET /a', 3],
+      ['ext-api', '(all)', 5],
+    ]
+  );
 });

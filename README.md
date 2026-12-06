@@ -191,8 +191,8 @@ copy it locally) and append this table.
 | Function | What it does |
 | --- | --- |
 | `parseServerTiming(value)` | Parses a header value, or an array of header lines, into `{ name, duration, description, hasDuration, validDuration, params }[]`. Never throws. |
-| `trackServerTiming(res, { tags, prefix, repeated })` | Records one sample per timing name that has a `dur` into `server_timing{timing:<name>}` (and the per-name Trend if one exists), `server_timing_missing` (1 or 0), and `server_timing_invalid` for each entry with a bad `dur`. Returns the entries. |
-| `createServerTimingMetrics(names, { prefix })` | Init context only. One Trend per name, `server_timing_<name>`. |
+| `trackServerTiming(res, { tags, repeated })` | Records one sample per timing name that has a `dur` into `server_timing{timing:<name>}` (and the per-name Trend if one exists), `server_timing_missing` (1 or 0), and `server_timing_invalid` for each entry with a bad `dur`. Returns the entries. |
+| `createServerTimingMetrics(names, { prefix })` | Init context only. One Trend per name, `server_timing_<name>` (or `<prefix><name>`). `trackServerTiming` and the summary find these Trends by timing name, so the prefix is given here only. |
 | `requireServerTiming(url, params, { names, method, body })` | For `setup()`. One request; `exec.test.abort()` with a clear message if the header is absent or lacks a name. k6 exits with code 108. |
 | `tagPhase(config)` / `currentPhase(config)` | Sets (or returns) the VU's `phase` tag: `warmup`, `ramp-up`, `sustain`, `ramp-down`. |
 | `withServerTimingSummary(options, cfg)` / `serverTimingThresholds(cfg)` | Adds the submetrics and percentiles `handleSummary` needs. |

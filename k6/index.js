@@ -234,7 +234,12 @@ export var serverTimingTrend = new Trend(METRIC_NAME, true);
 export var serverTimingMissing = new Rate(MISSING_METRIC_NAME);
 export var serverTimingInvalid = new Counter(INVALID_METRIC_NAME);
 
-var registered = {};
+var registered = {}; // metric name -> Trend
+// Per-name Trends are looked up by timing name, not by rebuilding the metric
+// name from a prefix: a script that created them with { prefix: 'st_' } and
+// then calls trackServerTiming(res) without that prefix still feeds them.
+var trendsByTiming = {}; // timing name as listed -> [Trend]
+var timingByMetric = {}; // metric name -> timing name as listed
 
 /**
  * Turns a timing name into a valid k6 metric name fragment
@@ -272,6 +277,9 @@ export function createServerTimingMetrics(names, options) {
       );
     }
     registered[full] = trend;
+    var list = trendsByTiming[names[i]] || (trendsByTiming[names[i]] = []);
+    if (list.indexOf(trend) === -1) list.push(trend);
+    if (timingByMetric[full] === undefined) timingByMetric[full] = names[i];
     out[names[i]] = trend;
   }
   return out;
@@ -308,8 +316,9 @@ function copyTags(tags) {
  *                    warning is logged once): the request URL is not used,
  *                    because URLs with ids make one tag value per id, which
  *                    grows every output and the CLI without bound.
- *            prefix  prefix of the per-name metrics created with
- *                    createServerTimingMetrics (default "server_timing_").
+ *            prefix  not needed: per-name Trends are found by timing name,
+ *                    whatever prefix createServerTimingMetrics was given.
+ *                    Accepted for compatibility and ignored.
  *            repeated  what to do when a response repeats a name, as in
  *                    "db;dur=1, db;dur=2, db;dur=3":
  *                    'sum'  (default) one sample per name and response, the
@@ -347,7 +356,6 @@ function combineRepeated(entries, mode) {
 
 export function trackServerTiming(res, options) {
   var opts = options || {};
-  var prefix = opts.prefix !== undefined ? opts.prefix : DEFAULT_PREFIX;
   var repeated = opts.repeated === undefined ? 'sum' : opts.repeated;
   if (REPEATED_MODES.indexOf(repeated) === -1) {
     throw new Error('k6-server-timing: repeated must be one of ' + REPEATED_MODES.join(', ') + ', got "' + repeated + '"');
@@ -379,8 +387,8 @@ export function trackServerTiming(res, options) {
     var sampleTags = copyTags(tags);
     sampleTags[TIMING_TAG] = samples[j].name;
     serverTimingTrend.add(samples[j].value, sampleTags);
-    var own = registered[metricNameFor(samples[j].name, prefix)];
-    if (own) own.add(samples[j].value, tags);
+    var own = trendsByTiming[samples[j].name];
+    if (own) for (var k = 0; k < own.length; k++) own[k].add(samples[j].value, tags);
   }
   return entries;
 }
@@ -669,7 +677,10 @@ function pad(s, w, right) {
 
 /**
  * Collects summary rows: [{ timing, group, name, count, p50, p90, p95, p99, max }]
- * from server_timing{timing:...} submetrics and per-name Trends.
+ * from server_timing{timing:...} submetrics and per-name Trends. Per-name
+ * Trends made by createServerTimingMetrics in this script are recognised by
+ * their metric name whatever their prefix; other metrics that start with
+ * options.prefix (default "server_timing_") are read as per-name Trends too.
  */
 export function serverTimingSummaryRows(data, options) {
   var opts = options || {};
@@ -685,7 +696,9 @@ export function serverTimingSummaryRows(data, options) {
       if (!parsed.tags[TIMING_TAG]) continue;
       timing = parsed.tags[TIMING_TAG];
       fromGeneric = true;
-    } else if (parsed.base.indexOf(prefix) === 0 && parsed.base !== MISSING_METRIC_NAME) {
+    } else if (timingByMetric[parsed.base] !== undefined) {
+      timing = timingByMetric[parsed.base];
+    } else if (parsed.base.indexOf(prefix) === 0 && parsed.base !== MISSING_METRIC_NAME && parsed.base !== INVALID_METRIC_NAME) {
       timing = parsed.base.slice(prefix.length);
     } else {
       continue;
