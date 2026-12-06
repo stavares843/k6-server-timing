@@ -79,3 +79,21 @@ test('a file that is not a report is refused', async () => {
   assert.equal(code, 1);
   assert.match(err, /not a k6-server-timing JSON report/);
 });
+
+test('comparison warns when timingTag or --no-total differ', async () => {
+  const base = await buildReport(fixture('run.ndjson'));
+  const noTotal = await buildReport(fixture('run.ndjson'), { includeTotal: false });
+  const cmp = compareReports(noTotal, base);
+  assert.equal(cmp.warnings.length, 1);
+  assert.match(cmp.warnings[0], /--no-total differs: http_req_duration is in the baseline and not in the current run, so its rows show as removed/);
+
+  const otherTag = structuredClone(base);
+  otherTag.options.timingTag = 'st';
+  assert.match(compareReports(base, otherTag).warnings.join('\n'), /timingTag differs: baseline "st", current "timing"/);
+
+  // a baseline written before includeTotal was recorded: inferred from its rows
+  const old = structuredClone(base);
+  delete old.options.includeTotal;
+  assert.deepEqual(compareReports(base, old).warnings, []);
+  assert.equal(compareReports(noTotal, old).warnings.length, 1);
+});
