@@ -623,7 +623,7 @@ export function serverTimingSummaryRows(data, options) {
       continue;
     }
     var m = metrics[keys[i]];
-    if (!m || m.type !== 'trend' || !m.values) continue;
+    if (!m || m.type !== 'trend' || !m.values || !m.values.count) continue;
     var v = m.values;
     var row = {
       timing: timing,
@@ -636,7 +636,9 @@ export function serverTimingSummaryRows(data, options) {
       p99: v['p(99)'],
       max: v.max,
     };
-    var id = row.timing + '\u0000' + row.group + '\u0000' + row.name;
+    // server_timing{timing:ext-api} and server_timing_ext_api are the same
+    // series; key on the sanitised name and keep the original spelling.
+    var id = metricNameFor(row.timing, '') + '\u0000' + row.group + '\u0000' + row.name;
     if (!byKey[id] || fromGeneric) byKey[id] = row;
   }
   var rows = [];

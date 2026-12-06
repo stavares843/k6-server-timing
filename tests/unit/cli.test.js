@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -65,6 +65,19 @@ test('keeping all phases, and a time-based warm-up instead', async () => {
   const timed = await buildReport(fixture('run.ndjson'), { excludePhases: [], warmupMs: 20000 });
   assert.equal(row(timed, 'app', 'GET /users/:id').count, 40);
   assert.equal(row(timed, 'app', 'GET /users/:id', 'ramp-up'), undefined);
+});
+
+test('setup() and teardown() samples are not counted', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  const lines = readFileSync(fixture('run.ndjson'), 'utf8').split('\n').slice(0, -2);
+  const pt = (t, group) => JSON.stringify({ metric: 'http_req_duration', type: 'Point', data: { time: t, value: 999, tags: { group, name: 'setup-call' } } });
+  const file = join(dir, 'with-setup.ndjson');
+  writeFileSync(file, [pt('2025-12-31T23:59:00Z', '::setup'), ...lines, pt('2026-01-01T00:01:05Z', '::teardown')].join('\n') + '\n');
+  const r = await buildReport(file, { warmupMs: 20000, excludePhases: [] });
+  assert.equal(r.samples.excludedSetup, 2);
+  assert.ok(!r.rows.some((x) => x.route === 'setup-call'));
+  // the warm-up window starts at the first load sample, not at setup()
+  assert.equal(row(r, 'app', 'GET /users/:id').count, 40);
 });
 
 test('other route tag', async () => {

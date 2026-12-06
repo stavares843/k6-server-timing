@@ -82,3 +82,14 @@ test('text summary', () => {
 test('text summary with no samples says what to do', () => {
   assert.match(serverTimingTextSummary({ metrics: {} }), /no server_timing samples/);
 });
+
+test('rows without samples are left out, sanitised per-name duplicates merge', () => {
+  const rows = serverTimingSummaryRows({
+    metrics: {
+      'server_timing{timing:ext-api}': trend(4),
+      server_timing_ext_api: trend(4),
+      'server_timing{timing:ext-api,name:GET /a}': { type: 'trend', values: { count: 0, 'p(50)': 0 } },
+    },
+  });
+  assert.deepEqual(rows.map((r) => [r.timing, r.name]), [['ext-api', '(all)']]);
+});
