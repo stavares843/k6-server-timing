@@ -443,16 +443,23 @@ With `--capacity instances.csv` (test fixtures, rows trimmed):
   the header natively and write per-request rows straight to a file or
   database, at the cost of shipping a custom k6 binary. An output extension
   alone would not be enough, since outputs receive metric samples, not
-  response headers. This package stays in plain JavaScript so it runs on the
-  stock k6 binary and in Grafana Cloud k6.
+  response headers. The k6 module stays a single plain JavaScript file so it
+  runs on the stock k6 binary and in Grafana Cloud k6.
 
 ## Development
 
 ```sh
-npm test                  # unit tests, plus the k6 integration test when k6 is installed
+npm install
+npm run build             # compile src/ to dist/
+npm test                  # build, then unit tests, plus the k6 integration test when k6 is installed
 npm run test:unit
 npm run test:integration  # needs k6 on PATH, or K6_BIN=/path/to/k6
 ```
+
+The CLI is TypeScript in `src/`, compiled to `dist/` with its declarations, and
+the tests run against `dist/`. `k6/index.js` is not compiled: k6 imports it by
+URL in its own runtime, so it stays one hand-written JavaScript file with its
+`index.d.ts` next to it.
 
 The unit tests import the k6 module under Node, with `k6/*` imports mapped to
 small stand-ins in `tests/helpers/k6-stubs/`. The integration test runs real
