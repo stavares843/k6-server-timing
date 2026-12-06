@@ -81,3 +81,24 @@ test('reads gzip output and keeps every metric when none are named', async () =>
   assert.ok(out.some((s) => s.metric === 'vus'));
   assert.ok(out.some((s) => s.metric === 'http_req_duration'));
 });
+
+test('a truncated gzip file yields the lines before the cut, flagged as truncated', async () => {
+  const { out, stats } = await collect(fixture('run.truncated.ndjson.gz'));
+  assert.ok(stats.truncated, 'truncated is set');
+  assert.match(stats.truncated, /unexpected end of file/);
+  assert.ok(out.length > 50, `kept ${out.length} samples`);
+  // every kept sample is a whole line from the start of the run
+  assert.ok(out.every((s) => Number.isFinite(s.value) && s.time >= Date.parse('2026-01-01T00:00:00Z')));
+  const intact = await collect(fixture('run.ndjson'));
+  assert.equal(intact.stats.truncated, null);
+});
+
+test('a gzip header with nothing after it is truncated, not fatal; other errors still throw', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  const gz = join(dir, 'empty.json.gz');
+  writeFileSync(gz, gzipSync('{"type":"Point"}\n').subarray(0, 4));
+  const { out, stats } = await collect(gz);
+  assert.equal(out.length, 0);
+  assert.ok(stats.truncated);
+  await assert.rejects(readSamples(join(dir, 'nope.gz'), {}, () => {}), /ENOENT/);
+});

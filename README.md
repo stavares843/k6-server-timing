@@ -295,7 +295,9 @@ npx k6-server-timing report results.csv --md report.md --json report.json
 | `--capacity <file.csv>` | `timestamp,value` series; adds percentiles per capacity level. |
 
 The input is streamed line by line (gzip detected automatically), so file
-size is not the constraint; see Limits for memory. Requests made in
+size is not the constraint; see Limits for memory. A gzip file that ends
+early, such as the output of a k6 run that was killed, is reported up to the
+point where it breaks, with a "truncated input" warning. Requests made in
 `setup()` and `teardown()` are left out. Percentiles use the same method as
 k6 (linear interpolation between closest ranks), and the integration test
 checks they equal k6's own numbers for the same samples.

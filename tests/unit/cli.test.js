@@ -169,3 +169,16 @@ test('--max-routes must be a positive whole number', () => {
   }
   assert.equal(parseCli(['report', 'x.json', '--max-routes', '5']).report.maxRoutes, 5);
 });
+
+test('a truncated gzip input still gives a report, with a truncated input warning', async () => {
+  const r = await buildReport(fixture('run.truncated.ndjson.gz'), { excludePhases: [] });
+  assert.equal(r.samples.truncatedInput, true);
+  assert.ok(r.rows.some((x) => x.timing === 'db' && x.route === 'GET /users/:id' && x.count > 0));
+  assert.match(r.warnings[0], /^truncated input/);
+
+  const c = capture();
+  assert.equal(await run(['report', fixture('run.truncated.ndjson.gz'), '--exclude-phase', 'none'], c.io), 0);
+  assert.match(c.err, /warning: truncated input/);
+  assert.match(c.out, /> Warning: truncated input/);
+  assert.match(c.out, /\| GET \/users\/:id \| db \|/);
+});

@@ -1,7 +1,10 @@
 // Regenerates tests/fixtures/run.ndjson and run.csv: the same 60-second run
-// written in k6's `--out json` and `--out csv` formats.
+// written in k6's `--out json` and `--out csv` formats, and
+// run.truncated.ndjson.gz: the first 200 NDJSON lines gzipped and cut off at
+// 60% of the compressed size, like a k6 run killed while writing .gz output.
 //   node tests/helpers/make-fixtures.js
 import { writeFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 
 const START = Date.parse('2026-01-01T00:00:00Z');
 const phaseAt = (s) => (s < 10 ? 'warmup' : s < 20 ? 'ramp-up' : s < 50 ? 'sustain' : 'ramp-down');
@@ -42,6 +45,8 @@ for (const s of samples) {
 }
 json.push('{"metric":"server_timing","type":"Point","data":{"time":"2026-01'); // run cut off mid-write
 writeFileSync(new URL('../fixtures/run.ndjson', import.meta.url), json.join('\n') + '\n');
+const gz = gzipSync(json.slice(0, 200).join('\n') + '\n');
+writeFileSync(new URL('../fixtures/run.truncated.ndjson.gz', import.meta.url), gz.subarray(0, Math.floor(gz.length * 0.6)));
 
 const cols = ['metric_name', 'timestamp', 'metric_value', 'check', 'error', 'error_code', 'expected_response', 'group', 'method', 'name', 'proto', 'scenario', 'service', 'status', 'subproto', 'tls_version', 'url', 'extra_tags', 'metadata'];
 const csvQuote = (v) => (/[",]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v);
