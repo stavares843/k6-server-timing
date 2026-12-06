@@ -41,14 +41,15 @@
     "prebuild": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "build": "tsc -p tsconfig.build.json",
     "pretest": "npm run build",
-    "test": "node --import ./tests/helpers/register-k6-stubs.js --test tests/unit/*.test.js tests/integration/*.test.js",
+    "test": "node --import tsx --import ./tests/helpers/register-k6-stubs.js --test tests/unit/*.test.js tests/integration/*.test.js",
     "pretest:unit": "npm run build",
-    "test:unit": "node --import ./tests/helpers/register-k6-stubs.js --test tests/unit/*.test.js",
+    "test:unit": "node --import tsx --import ./tests/helpers/register-k6-stubs.js --test tests/unit/*.test.js",
     "pretest:integration": "npm run build",
-    "test:integration": "node --test tests/integration/*.test.js",
+    "test:integration": "node --import tsx --test tests/integration/*.test.js",
     "prepublishOnly": "npm test"
   },
   "devDependencies": {
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3"
   }
 }
