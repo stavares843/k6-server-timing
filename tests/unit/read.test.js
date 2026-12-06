@@ -102,3 +102,14 @@ test('a gzip header with nothing after it is truncated, not fatal; other errors 
   assert.ok(stats.truncated);
   await assert.rejects(readSamples(join(dir, 'nope.gz'), {}, () => {}), /ENOENT/);
 });
+
+test('lines that are not {...} count as malformed even when no wanted metric is named', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  const file = join(dir, 'bad.json');
+  const point = (m, v) => JSON.stringify({ metric: m, type: 'Point', data: { time: '2026-01-01T00:00:00Z', value: v, tags: {} } });
+  writeFileSync(file, [point('server_timing', 1), '{"metric":"vus","type":"Po', 'garbage', point('vus', 2), '{not json}', point('server_timing', 3)].join('\n') + '\n');
+  const { out, stats } = await collect(file, ['server_timing']);
+  assert.deepEqual(out.map((s) => s.value), [1, 3]);
+  // the two cut or garbled lines; "{not json}" has the shape and no wanted metric, so it is skipped
+  assert.equal(stats.malformed, 2);
+});
