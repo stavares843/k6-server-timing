@@ -114,3 +114,35 @@ test('negative durations are not recorded', () => {
   trackServerTiming(res({ 'Server-Timing': 'a;dur=-1, c;dur=3' }));
   assert.deepEqual(state.metrics.get('server_timing').samples.map((s) => s.value), [3]);
 });
+
+test('a repeated name is summed per response by default', () => {
+  freshState();
+  const { db } = createServerTimingMetrics(['db']);
+  db.samples = [];
+  state.initContext = false;
+  const header = { 'Server-Timing': 'db;dur=1, app;dur=10, db;dur=2, db;dur=3, cache;desc=hit' };
+  for (let i = 0; i < 3; i++) trackServerTiming(res(header), { tags: { name: 'r' } });
+  const st = state.metrics.get('server_timing').samples;
+  assert.deepEqual(st.filter((s) => s.tags.timing === 'db').map((s) => s.value), [6, 6, 6]);
+  assert.deepEqual(st.map((s) => s.tags.timing), ['db', 'app', 'db', 'app', 'db', 'app']);
+  assert.deepEqual(db.samples.map((s) => s.value), [6, 6, 6]);
+});
+
+test('repeated: max and each', () => {
+  const header = { 'Server-Timing': ['db;dur=1', 'db;dur=3, db;dur=2', 'db;desc=no-dur'] };
+  freshState();
+  const entries = trackServerTiming(res(header), { tags: { name: 'r' }, repeated: 'max' });
+  assert.equal(entries.length, 4, 'returns every entry as sent');
+  assert.deepEqual(state.metrics.get('server_timing').samples.map((s) => s.value), [3]);
+  freshState();
+  trackServerTiming(res(header), { tags: { name: 'r' }, repeated: 'each' });
+  assert.deepEqual(state.metrics.get('server_timing').samples.map((s) => s.value), [1, 3, 2]);
+  freshState();
+  trackServerTiming(res(header), { tags: { name: 'r' }, repeated: 'sum' });
+  assert.deepEqual(state.metrics.get('server_timing').samples.map((s) => s.value), [6]);
+});
+
+test('repeated: unknown mode is refused', () => {
+  freshState();
+  assert.throws(() => trackServerTiming(res({ 'Server-Timing': 'db;dur=1' }), { repeated: 'avg' }), /repeated must be one of sum, max, each/);
+});

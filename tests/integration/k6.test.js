@@ -47,6 +47,14 @@ function startServer() {
         emit('db', db);
         // two header lines: k6 joins them with ", "
         res.setHeader('Server-Timing', [`app;dur=${app}`, `db;dur=${db};desc="Primary, \\"replica\\""`, 'cache;desc=hit']);
+      } else if (req.url.startsWith('/search?mode=')) {
+        // one name sent three times, across two header lines
+        const mode = req.url.slice('/search?mode='.length);
+        const q = [1, 2, 3].map(() => round3(1 + Math.random() * 5));
+        if (mode === 'each') q.forEach((v) => emit('q', v));
+        else if (mode === 'max') emit('q', Math.max(...q));
+        else emit('q', round3(q[0] + q[1] + q[2]));
+        res.setHeader('Server-Timing', [`q;dur=${q[0]}, app;dur=1`, `q;dur=${q[1]}, q;dur=${q[2]}`]);
       } else if (req.url === '/orders') {
         const app = round3(20 + Math.random() * 60);
         const api = round3(10 + Math.random() * 30);
@@ -97,12 +105,27 @@ test('real k6 run: metrics, summary and CLI report agree', { skip, timeout: 1200
 
   // 1. every duration the server sent was recorded once, with its timing tag
   const st = await points(json, 'server_timing');
+  const near = (a, b) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 1e-6);
   for (const [name, values] of emitted) {
-    const got = st.filter((s) => s.tags.timing === name).map((s) => s.value).sort((a, b) => a - b);
+    if (name === 'q') continue; // 1b
+    // /search also sends app;dur=1, which the server does not log
+    const got = st.filter((s) => s.tags.timing === name && !s.tags.name.startsWith('GET /search')).map((s) => s.value).sort((a, b) => a - b);
     assert.deepEqual(got, [...values].sort((a, b) => a - b), `timing ${name}`);
   }
-  assert.deepEqual([...new Set(st.map((s) => s.tags.timing))].sort(), ['app', 'db', 'ext-api']);
+  assert.deepEqual([...new Set(st.map((s) => s.tags.timing))].sort(), ['app', 'db', 'ext-api', 'q']);
   assert.ok(emitted.get('db').length >= 10, 'enough iterations ran');
+
+  // 1b. a name repeated in one response: summed by default, or max, or each
+  const q = st.filter((s) => s.tags.timing === 'q').map((s) => s.value).sort((a, b) => a - b);
+  assert.ok(near(q, [...emitted.get('q')].sort((a, b) => a - b)), 'q values');
+  const reqs = (await points(json, 'http_reqs')).filter((s) => s.tags.name === 'GET /search sum').length;
+  const count = (mode) => st.filter((s) => s.tags.timing === 'q' && s.tags.name === `GET /search ${mode}`).length;
+  assert.ok(reqs > 0);
+  assert.equal(count('sum'), reqs, 'one q sample per request when summed');
+  assert.equal(count('max'), reqs, 'one q sample per request with max');
+  assert.equal(count('each'), 3 * reqs, 'one q sample per entry with each');
+  const searchApp = st.filter((s) => s.tags.timing === 'app' && s.tags.name.startsWith('GET /search'));
+  assert.ok(searchApp.length === 3 * reqs && searchApp.every((s) => s.value === 1));
 
   // 2. tags: route names, the group, and the phases from the stages
   const orders = st.filter((s) => s.tags.name === 'POST /orders');
@@ -113,12 +136,12 @@ test('real k6 run: metrics, summary and CLI report agree', { skip, timeout: 1200
   const http = await points(json, 'http_req_duration');
   assert.ok(http.filter((s) => s.tags.name === 'GET /users/:id').every((s) => s.tags.phase), 'VU phase tag reaches http_req_duration');
 
-  // 3. missing header rate: one request in three has none
+  // 3. missing header rate: one request in six has none
   const missing = await points(json, 'server_timing_missing');
   assert.ok(missing.filter((s) => s.tags.name === 'GET /plain').every((s) => s.value === 1));
   assert.ok(missing.filter((s) => s.tags.name !== 'GET /plain').every((s) => s.value === 0));
   const summary = JSON.parse(readFileSync(summaryJson, 'utf8'));
-  assert.ok(Math.abs(summary.metrics.server_timing_missing.values.rate - 1 / 3) < 1e-9);
+  assert.ok(Math.abs(summary.metrics.server_timing_missing.values.rate - 1 / 6) < 1e-9);
 
   // 4. per-name metrics exist and match the generic one
   assert.equal(summary.metrics.server_timing_ext_api.values.count, emitted.get('ext-api').length);
@@ -149,14 +172,14 @@ test('real k6 run: metrics, summary and CLI report agree', { skip, timeout: 1200
   assert.ok(!fromJson.rows.some((x) => x.phase === 'warmup'));
   const dbAll = fromJson.rows.find((x) => x.timing === 'db' && x.route === 'GET /users/:id' && x.phase === '(all)');
   assert.equal(dbAll.count, st.filter((s) => s.tags.timing === 'db' && s.tags.phase !== 'warmup').length);
-  assert.ok(Math.abs(fromJson.missingHeader.rate - 1 / 3) < 0.05);
+  assert.ok(Math.abs(fromJson.missingHeader.rate - 1 / 6) < 0.05);
 
   // 7. the handleSummary table
   const text = readFileSync(summaryTxt, 'utf8');
   assert.match(text, /^Server-Timing \(ms\)/);
   assert.match(text, /\n {2}db\s+\(all\)\s+GET \/users\/:id\s+\d+/);
   assert.match(text, /\n {2}ext-api\s+::checkout\s+\(all\)\s+\d+/);
-  assert.match(text, /responses without Server-Timing: 33\.33%/);
+  assert.match(text, /responses without Server-Timing: 16\.67%/);
 });
 
 test('requireServerTiming aborts the run from setup()', { skip, timeout: 60000 }, async (t) => {

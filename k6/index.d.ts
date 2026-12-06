@@ -70,7 +70,16 @@ export interface TrackOptions {
   tags?: Tags;
   /** Prefix used with createServerTimingMetrics. */
   prefix?: string;
+  /**
+   * A name repeated in one response ("db;dur=1, db;dur=2"): 'sum' (default)
+   * and 'max' record one sample per name and response, 'each' one per entry.
+   */
+  repeated?: RepeatedMode;
 }
+
+export type RepeatedMode = 'sum' | 'max' | 'each';
+
+export const REPEATED_MODES: RepeatedMode[];
 
 /** Records a response's Server-Timing entries. Returns the parsed entries. */
 export function trackServerTiming(res: ResponseLike, options?: TrackOptions): ServerTimingEntry[];

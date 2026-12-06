@@ -48,6 +48,11 @@ export default function () {
     trackServerTiming(http.post(BASE + '/orders', '{}', orders), orders);
   });
 
+  for (const mode of ['sum', 'max', 'each']) {
+    const search = { tags: { name: 'GET /search ' + mode } };
+    trackServerTiming(http.get(BASE + '/search?mode=' + mode, search), { tags: search.tags, repeated: mode });
+  }
+
   const plain = { tags: { name: 'GET /plain' } };
   trackServerTiming(http.get(BASE + '/plain', plain), plain);
 

@@ -292,7 +292,7 @@ function copyTags(tags) {
  * Records the Server-Timing entries of a k6 response.
  *
  *   res      k6 http response
- *   options  { tags, prefix }
+ *   options  { tags, prefix, repeated }
  *            tags    added to every sample. Pass the same `name` tag you gave
  *                    the request so timings and http_req_duration line up.
  *                    Without it the samples carry no name tag at all (and a
@@ -301,14 +301,46 @@ function copyTags(tags) {
  *                    grows every output and the CLI without bound.
  *            prefix  prefix of the per-name metrics created with
  *                    createServerTimingMetrics (default "server_timing_").
+ *            repeated  what to do when a response repeats a name, as in
+ *                    "db;dur=1, db;dur=2, db;dur=3":
+ *                    'sum'  (default) one sample per name and response, the
+ *                           total: 6. Counts stay per request.
+ *                    'max'  one sample per name and response, the largest: 3.
+ *                    'each' one sample per entry: 1, 2 and 3.
  *
- * Every entry with a dur goes to server_timing{timing:<name>}, and also to
- * the per-name Trend when one was created. Entries without dur (for example
- * cache;desc=hit) are returned but not recorded. Returns the parsed entries.
+ * One sample per timing name (see repeated) goes to
+ * server_timing{timing:<name>}, and also to the per-name Trend when one was
+ * created. Entries without dur (for example cache;desc=hit) are returned but
+ * not recorded. Returns the parsed entries, one per entry as sent.
  */
+export var REPEATED_MODES = ['sum', 'max', 'each'];
+
+// Collapses entries that share a name, per REPEATED_MODES. Keeps the order in
+// which names first appear. Returns [{ name, value }].
+function combineRepeated(entries, mode) {
+  var out = [];
+  var at = {};
+  for (var i = 0; i < entries.length; i++) {
+    var e = entries[i];
+    if (mode === 'each' || !Object.prototype.hasOwnProperty.call(at, e.name)) {
+      at[e.name] = out.length;
+      out.push({ name: e.name, value: e.duration });
+    } else if (mode === 'sum') {
+      out[at[e.name]].value += e.duration;
+    } else if (e.duration > out[at[e.name]].value) {
+      out[at[e.name]].value = e.duration;
+    }
+  }
+  return out;
+}
+
 export function trackServerTiming(res, options) {
   var opts = options || {};
   var prefix = opts.prefix !== undefined ? opts.prefix : DEFAULT_PREFIX;
+  var repeated = opts.repeated === undefined ? 'sum' : opts.repeated;
+  if (REPEATED_MODES.indexOf(repeated) === -1) {
+    throw new Error('k6-server-timing: repeated must be one of ' + REPEATED_MODES.join(', ') + ', got "' + repeated + '"');
+  }
   var tags = copyTags(opts.tags);
   if (tags.name === undefined) warnNoName();
 
@@ -319,14 +351,19 @@ export function trackServerTiming(res, options) {
   }
   serverTimingMissing.add(0, tags);
 
+  var timed = [];
   for (var i = 0; i < entries.length; i++) {
     var e = entries[i];
     if (!e.hasDuration || !isFinite(e.duration) || e.duration < 0) continue;
+    timed.push(e);
+  }
+  var samples = combineRepeated(timed, repeated);
+  for (var j = 0; j < samples.length; j++) {
     var sampleTags = copyTags(tags);
-    sampleTags[TIMING_TAG] = e.name;
-    serverTimingTrend.add(e.duration, sampleTags);
-    var own = registered[metricNameFor(e.name, prefix)];
-    if (own) own.add(e.duration, tags);
+    sampleTags[TIMING_TAG] = samples[j].name;
+    serverTimingTrend.add(samples[j].value, sampleTags);
+    var own = registered[metricNameFor(samples[j].name, prefix)];
+    if (own) own.add(samples[j].value, tags);
   }
   return entries;
 }

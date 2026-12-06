@@ -191,7 +191,7 @@ copy it locally) and append this table.
 | Function | What it does |
 | --- | --- |
 | `parseServerTiming(value)` | Parses a header value, or an array of header lines, into `{ name, duration, description, hasDuration, params }[]`. Never throws. |
-| `trackServerTiming(res, { tags, prefix })` | Records every entry that has a `dur` into `server_timing{timing:<name>}` (and the per-name Trend if one exists), and `server_timing_missing` (1 or 0). Returns the entries. |
+| `trackServerTiming(res, { tags, prefix, repeated })` | Records one sample per timing name that has a `dur` into `server_timing{timing:<name>}` (and the per-name Trend if one exists), and `server_timing_missing` (1 or 0). Returns the entries. |
 | `createServerTimingMetrics(names, { prefix })` | Init context only. One Trend per name, `server_timing_<name>`. |
 | `requireServerTiming(url, params, { names, method, body })` | For `setup()`. One request; `exec.test.abort()` with a clear message if the header is absent or lacks a name. k6 exits with code 108. |
 | `tagPhase(config)` / `currentPhase(config)` | Sets (or returns) the VU's `phase` tag: `warmup`, `ramp-up`, `sustain`, `ramp-down`. |
@@ -206,6 +206,16 @@ case-insensitive and only their first occurrence counts; a missing `dur` is
 malformed entry is skipped and parsing resumes at the next comma. k6 joins
 repeated response headers with `", "`, which is the header's own list
 separator, so two `Server-Timing` lines parse the same as one.
+
+### Repeated names in one response
+
+A server may send the same name more than once, for example one `db` entry
+per query: `db;dur=1, db;dur=2, db;dur=3`. By default `trackServerTiming`
+adds them up and records one `db` sample of 6 for that response, so the
+sample count of every timing stays equal to the request count and the
+percentiles are per request. `{ repeated: 'max' }` records the largest entry
+(3) instead, and `{ repeated: 'each' }` records every entry (1, 2 and 3),
+which gives per-query percentiles but a count of three per request.
 
 ### How metrics get registered (init context)
 
