@@ -1,0 +1,103 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { state, resetState } from '../helpers/k6-stubs/state.js';
+
+// Importing the module is the init context: the two built-in metrics exist now.
+const mod = await import('../../k6/index.js');
+const { trackServerTiming, createServerTimingMetrics, metricNameFor } = mod;
+
+const builtIns = new Map(state.metrics);
+function freshState() {
+  resetState();
+  for (const [k, v] of builtIns) {
+    v.samples = [];
+    state.metrics.set(k, v);
+  }
+}
+
+const res = (headers, url = 'http://localhost/users/1') => ({ headers, request: { url } });
+
+test('built-in metrics are created at import time', () => {
+  assert.equal(builtIns.get('server_timing').type, 'trend');
+  assert.equal(builtIns.get('server_timing').isTime, true);
+  assert.equal(builtIns.get('server_timing_missing').type, 'rate');
+});
+
+test('records every timing with a dur, tagged by name', () => {
+  freshState();
+  const entries = trackServerTiming(res({ 'Server-Timing': 'app;dur=53.9, db;dur=8.7;desc="Primary", cache;desc=hit' }), {
+    tags: { name: 'GET /users/:id' },
+  });
+  assert.equal(entries.length, 3);
+  assert.deepEqual(state.metrics.get('server_timing').samples, [
+    { value: 53.9, tags: { name: 'GET /users/:id', timing: 'app' } },
+    { value: 8.7, tags: { name: 'GET /users/:id', timing: 'db' } },
+  ]);
+  assert.deepEqual(state.metrics.get('server_timing_missing').samples, [{ value: 0, tags: { name: 'GET /users/:id' } }]);
+});
+
+test('defaults the name tag to the request URL', () => {
+  freshState();
+  trackServerTiming(res({ 'server-timing': 'db;dur=1' }, 'http://x/a'));
+  assert.equal(state.metrics.get('server_timing').samples[0].tags.name, 'http://x/a');
+});
+
+test('a missing or empty header counts as missing', () => {
+  freshState();
+  trackServerTiming(res({ 'Content-Type': 'text/plain' }), { tags: { name: 'r' } });
+  trackServerTiming(res({ 'Server-Timing': ' , "junk"' }), { tags: { name: 'r' } });
+  trackServerTiming({ headers: {}, status: 0 }, { tags: { name: 'r' } });
+  assert.deepEqual(
+    state.metrics.get('server_timing_missing').samples.map((s) => s.value),
+    [1, 1, 1]
+  );
+  assert.equal(state.metrics.get('server_timing').samples.length, 0);
+});
+
+test('per-name trends get samples without the timing tag', () => {
+  freshState();
+  const made = createServerTimingMetrics(['app', 'db', 'ext-api']);
+  assert.deepEqual(Object.keys(made), ['app', 'db', 'ext-api']);
+  assert.ok(state.metrics.get('server_timing_ext_api'));
+  state.initContext = false;
+  trackServerTiming(res({ 'Server-Timing': 'db;dur=4, ext-api;dur=20, other;dur=1' }), { tags: { name: 'r' } });
+  assert.deepEqual(state.metrics.get('server_timing_db').samples, [{ value: 4, tags: { name: 'r' } }]);
+  assert.deepEqual(state.metrics.get('server_timing_ext_api').samples, [{ value: 20, tags: { name: 'r' } }]);
+  // unlisted names still land in the generic metric
+  assert.deepEqual(
+    state.metrics.get('server_timing').samples.map((s) => s.tags.timing),
+    ['db', 'ext-api', 'other']
+  );
+});
+
+test('custom prefix', () => {
+  freshState();
+  createServerTimingMetrics(['db'], { prefix: 'svc_' });
+  state.initContext = false;
+  trackServerTiming(res({ 'Server-Timing': 'db;dur=2' }), { prefix: 'svc_' });
+  assert.equal(state.metrics.get('svc_db').samples.length, 1);
+});
+
+test('creating metrics outside init context explains what to do', () => {
+  freshState();
+  state.initContext = false;
+  assert.throws(() => createServerTimingMetrics(['brand_new']), /top level of the script/);
+});
+
+test('rejects names that collide with the built-in metrics or are invalid', () => {
+  freshState();
+  assert.throws(() => createServerTimingMetrics(['missing']), /built-in metric/);
+  assert.throws(() => createServerTimingMetrics(['x'], { prefix: '1' }), /not a valid k6 metric name/);
+  assert.throws(() => createServerTimingMetrics('db'), /array/);
+});
+
+test('metric names are sanitised', () => {
+  assert.equal(metricNameFor('db.read-1'), 'server_timing_db_read_1');
+  assert.equal(metricNameFor('a b', 'p_'), 'p_a_b');
+});
+
+test('negative durations are not recorded', () => {
+  freshState();
+  trackServerTiming(res({ 'Server-Timing': 'a;dur=-1, c;dur=3' }));
+  assert.deepEqual(state.metrics.get('server_timing').samples.map((s) => s.value), [3]);
+});

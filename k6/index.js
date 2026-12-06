@@ -9,6 +9,8 @@
 // The syntax is kept conservative (no optional chaining, no ??) so it runs on
 // every k6 release with ES module support.
 
+import { Trend, Rate } from 'k6/metrics';
+
 // ---------------------------------------------------------------------------
 // Parser
 // ---------------------------------------------------------------------------
@@ -191,4 +193,124 @@ export function getServerTimingHeader(headers) {
     }
   }
   return undefined;
+}
+
+// ---------------------------------------------------------------------------
+// Metrics
+// ---------------------------------------------------------------------------
+//
+// k6 only lets scripts create metrics in the init context (module top level);
+// `new Trend()` inside the default function throws "metrics must be declared
+// in the init context". A timing name first seen in a response is therefore
+// too late to get a metric of its own. Two metrics are created here, at import
+// time, which is init context:
+//
+//   server_timing          Trend, one sample per timing entry, tagged
+//                          timing=<name>. Covers every name, including ones
+//                          nobody listed up front.
+//   server_timing_missing  Rate, 1 for a response with no usable header,
+//                          0 otherwise.
+//
+// createServerTimingMetrics(['app', 'db']) can add one Trend per known name
+// (server_timing_app, server_timing_db), which shows up in the default k6
+// summary without thresholds. It must also run in init context.
+
+export var METRIC_NAME = 'server_timing';
+export var MISSING_METRIC_NAME = 'server_timing_missing';
+export var TIMING_TAG = 'timing';
+export var DEFAULT_PREFIX = 'server_timing_';
+
+export var serverTimingTrend = new Trend(METRIC_NAME, true);
+export var serverTimingMissing = new Rate(MISSING_METRIC_NAME);
+
+var registered = {};
+
+/**
+ * Turns a timing name into a valid k6 metric name fragment
+ * ([A-Za-z0-9_] only).
+ */
+export function metricNameFor(timingName, prefix) {
+  var p = prefix === undefined ? DEFAULT_PREFIX : prefix;
+  return p + String(timingName).replace(/[^A-Za-z0-9_]/g, '_');
+}
+
+/**
+ * Creates one Trend per timing name. Call it at the top level of the script
+ * (init context). Returns { [timingName]: Trend }.
+ */
+export function createServerTimingMetrics(names, options) {
+  var prefix = options && options.prefix !== undefined ? options.prefix : DEFAULT_PREFIX;
+  if (!Array.isArray(names)) throw new Error('createServerTimingMetrics expects an array of timing names');
+  var out = {};
+  for (var i = 0; i < names.length; i++) {
+    var full = metricNameFor(names[i], prefix);
+    if (!/^[A-Za-z_][A-Za-z0-9_]{0,127}$/.test(full)) {
+      throw new Error('k6-server-timing: "' + full + '" is not a valid k6 metric name');
+    }
+    if (full === METRIC_NAME || full === MISSING_METRIC_NAME) {
+      throw new Error('k6-server-timing: timing "' + names[i] + '" would reuse the built-in metric ' + full + '; pass a different prefix');
+    }
+    var trend;
+    try {
+      trend = registered[full] || new Trend(full, true);
+    } catch (e) {
+      throw new Error(
+        'k6-server-timing: createServerTimingMetrics must be called at the top level of the script ' +
+          '(k6 init context), not inside default(), setup() or teardown(). Unlisted names are still ' +
+          'recorded in the ' + METRIC_NAME + ' metric with a ' + TIMING_TAG + ' tag. (' + e + ')'
+      );
+    }
+    registered[full] = trend;
+    out[names[i]] = trend;
+  }
+  return out;
+}
+
+function copyTags(tags) {
+  var out = {};
+  if (tags) {
+    var keys = Object.keys(tags);
+    for (var i = 0; i < keys.length; i++) out[keys[i]] = String(tags[keys[i]]);
+  }
+  return out;
+}
+
+/**
+ * Records the Server-Timing entries of a k6 response.
+ *
+ *   res      k6 http response
+ *   options  { tags, prefix }
+ *            tags    added to every sample. Pass the same `name` tag you gave
+ *                    the request so timings and http_req_duration line up;
+ *                    when absent, the request URL is used, as k6 does.
+ *            prefix  prefix of the per-name metrics created with
+ *                    createServerTimingMetrics (default "server_timing_").
+ *
+ * Every entry with a dur goes to server_timing{timing:<name>}, and also to
+ * the per-name Trend when one was created. Entries without dur (for example
+ * cache;desc=hit) are returned but not recorded. Returns the parsed entries.
+ */
+export function trackServerTiming(res, options) {
+  var opts = options || {};
+  var prefix = opts.prefix !== undefined ? opts.prefix : DEFAULT_PREFIX;
+  var tags = copyTags(opts.tags);
+  if (tags.name === undefined && res && res.request && res.request.url) tags.name = res.request.url;
+
+  var entries = parseServerTiming(getServerTimingHeader(res && res.headers));
+  if (entries.length === 0) {
+    serverTimingMissing.add(1, tags);
+    return entries;
+  }
+  serverTimingMissing.add(0, tags);
+
+  for (var i = 0; i < entries.length; i++) {
+    var e = entries[i];
+    if (!e.hasDuration || !isFinite(e.duration) || e.duration < 0) continue;
+    var sampleTags = copyTags(tags);
+    sampleTags[TIMING_TAG] = e.name;
+    serverTimingTrend.add(e.duration, sampleTags);
+    var own = registered[metricNameFor(e.name, prefix)];
+    if (own) own.add(e.duration, tags);
+  }
+  return entries;
 }
