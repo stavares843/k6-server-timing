@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { parseTimestamp, parseCsvLine, parseExtraTags, readSamples, csvRowReader } from '../../lib/read.js';
+import { parseTimestamp, parseCsvLine, parseExtraTags, readSamples, csvRowReader } from '../../dist/lib/read.js';
 
 const fixture = (f) => new URL('../fixtures/' + f, import.meta.url).pathname;
 

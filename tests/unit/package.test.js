@@ -22,8 +22,8 @@ test('the k6 module imports only k6 built-ins', () => {
 
 test('package.json publishes the CLI and the k6 module', () => {
   const pkg = JSON.parse(read('package.json'));
-  assert.equal(pkg.bin['k6-server-timing'], 'bin/k6-server-timing.js');
-  assert.deepEqual(pkg.files, ['k6', 'lib', 'bin', 'README.md', 'LICENSE']);
+  assert.equal(pkg.bin['k6-server-timing'], 'dist/bin/k6-server-timing.js');
+  assert.deepEqual(pkg.files, ['k6', 'dist', 'README.md', 'LICENSE']);
   assert.equal(pkg.exports['./k6'].default, './k6/index.js');
   assert.equal(pkg.exports['./k6'].types, './k6/index.d.ts');
   // The package has no "." entry: the only importable part is the k6 module,

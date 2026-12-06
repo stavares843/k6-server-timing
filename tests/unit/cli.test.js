@@ -4,11 +4,11 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { run, parseCli } from '../../lib/cli.js';
-import { buildReport } from '../../lib/report.js';
+import { run, parseCli } from '../../dist/lib/cli.js';
+import { buildReport } from '../../dist/lib/report.js';
 
 const fixture = (f) => new URL('../fixtures/' + f, import.meta.url).pathname;
-const bin = new URL('../../bin/k6-server-timing.js', import.meta.url).pathname;
+const bin = new URL('../../dist/bin/k6-server-timing.js', import.meta.url).pathname;
 
 function capture() {
   let out = '';

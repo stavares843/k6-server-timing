@@ -3,9 +3,9 @@ import { tempDir } from '../helpers/tmp.js';
 import assert from 'node:assert/strict';
 import { writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { loadCapacity, capacityAt, capacityCollector, renderCapacity } from '../../lib/capacity.js';
-import { buildReport } from '../../lib/report.js';
-import { run } from '../../lib/cli.js';
+import { loadCapacity, capacityAt, capacityCollector, renderCapacity } from '../../dist/lib/capacity.js';
+import { buildReport } from '../../dist/lib/report.js';
+import { run } from '../../dist/lib/cli.js';
 
 const fixture = (f) => new URL('../fixtures/' + f, import.meta.url).pathname;
 const T0 = Date.parse('2026-01-01T00:00:00Z');

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { percentile, summarize, Series, parseDurationMs } from '../../lib/stats.js';
+import { percentile, summarize, Series, parseDurationMs } from '../../dist/lib/stats.js';
 
 test('percentile interpolates between closest ranks like k6', () => {
   const v = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];

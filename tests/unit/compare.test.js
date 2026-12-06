@@ -3,9 +3,9 @@ import { tempDir } from '../helpers/tmp.js';
 import assert from 'node:assert/strict';
 import { writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { buildReport } from '../../lib/report.js';
-import { compareReports, renderComparison, loadBaseline } from '../../lib/compare.js';
-import { run } from '../../lib/cli.js';
+import { buildReport } from '../../dist/lib/report.js';
+import { compareReports, renderComparison, loadBaseline } from '../../dist/lib/compare.js';
+import { run } from '../../dist/lib/cli.js';
 
 const fixture = (f) => new URL('../fixtures/' + f, import.meta.url).pathname;
 

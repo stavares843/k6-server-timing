@@ -10,8 +10,8 @@ import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buildReport } from '../../lib/report.js';
-import { readSamples } from '../../lib/read.js';
+import { buildReport } from '../../dist/lib/report.js';
+import { readSamples } from '../../dist/lib/read.js';
 
 function findK6() {
   const candidates = [process.env.K6_BIN, 'k6'].filter(Boolean);

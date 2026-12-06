@@ -11,12 +11,11 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "k6-server-timing": "bin/k6-server-timing.js"
+    "k6-server-timing": "dist/bin/k6-server-timing.js"
   },
   "files": [
     "k6",
-    "lib",
-    "bin",
+    "dist",
     "README.md",
     "LICENSE"
   ],
