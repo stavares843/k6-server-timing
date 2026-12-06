@@ -1,0 +1,128 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { run, parseCli } from '../../lib/cli.js';
+import { buildReport } from '../../lib/report.js';
+
+const fixture = (f) => new URL('../fixtures/' + f, import.meta.url).pathname;
+const bin = new URL('../../bin/k6-server-timing.js', import.meta.url).pathname;
+
+function capture() {
+  let out = '';
+  let err = '';
+  return {
+    io: { stdout: { write: (s) => (out += s) }, stderr: { write: (s) => (err += s) } },
+    get out() {
+      return out;
+    },
+    get err() {
+      return err;
+    },
+  };
+}
+
+const row = (report, timing, route, phase = '(all)') =>
+  report.rows.find((r) => r.timing === timing && r.route === route && r.phase === phase);
+
+test('NDJSON report: warm-up excluded by default, exact percentiles', async () => {
+  const r = await buildReport(fixture('run.ndjson'));
+  const app = row(r, 'app', 'GET /users/:id');
+  // seconds 10..59, app = 10 + s % 10: five of each value 10..19
+  assert.equal(app.count, 50);
+  assert.equal(app.min, 10);
+  assert.equal(app.max, 19);
+  assert.equal(app.p50, 14.5);
+  assert.ok(Math.abs(app.p90 - 18.1) < 1e-9);
+  assert.equal(r.samples.excludedByPhase, 78);
+  assert.equal(r.samples.malformedLines, 1);
+  assert.deepEqual(r.missingHeader, {
+    requests: 100,
+    missing: 3,
+    rate: 0.03,
+    byRoute: [
+      { route: 'GET /users/:id', requests: 50, missing: 0, rate: 0 },
+      { route: 'POST /orders', requests: 50, missing: 3, rate: 0.06 },
+    ],
+  });
+  assert.equal(row(r, 'db', 'POST /orders', 'sustain').count, 28);
+  assert.equal(row(r, 'app', 'GET /users/:id', 'warmup'), undefined);
+});
+
+test('CSV and NDJSON of the same run give the same rows', async () => {
+  const a = await buildReport(fixture('run.ndjson'));
+  const b = await buildReport(fixture('run.csv'));
+  assert.deepEqual(a.rows, b.rows);
+  assert.deepEqual(a.missingHeader, b.missingHeader);
+});
+
+test('keeping all phases, and a time-based warm-up instead', async () => {
+  const all = await buildReport(fixture('run.ndjson'), { excludePhases: [] });
+  assert.equal(row(all, 'app', 'GET /users/:id').count, 60);
+  assert.equal(row(all, 'app', 'GET /users/:id', 'warmup').min, 410);
+  const timed = await buildReport(fixture('run.ndjson'), { excludePhases: [], warmupMs: 20000 });
+  assert.equal(row(timed, 'app', 'GET /users/:id').count, 40);
+  assert.equal(row(timed, 'app', 'GET /users/:id', 'ramp-up'), undefined);
+});
+
+test('other route tag', async () => {
+  const r = await buildReport(fixture('run.ndjson'), { routeTag: 'group' });
+  assert.ok(row(r, 'db', '::checkout'));
+  assert.ok(row(r, 'db', ''));
+});
+
+test('without http_req_duration', async () => {
+  const r = await buildReport(fixture('run.ndjson'), { includeTotal: false });
+  assert.ok(!r.rows.some((x) => x.timing === 'http_req_duration'));
+});
+
+test('run writes Markdown to stdout and JSON to a file', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  const c = capture();
+  const code = await run(['report', fixture('run.ndjson'), '--json', join(dir, 'r.json')], c.io);
+  assert.equal(code, 0, c.err);
+  assert.match(c.out, /^# Server-Timing report/);
+  assert.match(c.out, /\| GET \/users\/:id \| app \| 50 \| 14\.50 \| 18\.10 \|/);
+  assert.match(c.out, /\| POST \/orders \| db \| sustain \| 28 \|/);
+  assert.match(c.out, /Responses without Server-Timing: 3\.00% \(3 of 100\)/);
+  const json = JSON.parse(readFileSync(join(dir, 'r.json'), 'utf8'));
+  assert.equal(json.tool, 'k6-server-timing');
+  assert.equal(json.rows.length, 24);
+});
+
+test('--md writes to a file instead of stdout', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'k6st-'));
+  const c = capture();
+  assert.equal(await run(['report', fixture('run.csv'), '--md', join(dir, 'r.md'), '--exclude-phase', 'none'], c.io), 0);
+  assert.equal(c.out, '');
+  assert.match(readFileSync(join(dir, 'r.md'), 'utf8'), /\| GET \/users\/:id \| app \| warmup \| 10 \|/);
+});
+
+test('argument errors exit 2 with usage, file errors exit 1', async () => {
+  for (const args of [[], ['nope'], ['report'], ['report', 'a', 'b'], ['report', 'a', '--warmup', 'later'], ['report', 'a', '--format', 'xml']]) {
+    const c = capture();
+    assert.equal(await run(args, c.io), 2, args.join(' '));
+    assert.match(c.err, /Usage: k6-server-timing report/);
+  }
+  const c = capture();
+  assert.equal(await run(['report', '/no/such/file.json'], c.io), 1);
+  assert.match(c.err, /no such file: \/no\/such\/file\.json/);
+});
+
+test('parseCli splits comma lists of phases', () => {
+  assert.deepEqual(parseCli(['report', 'x', '--exclude-phase', 'warmup,ramp-up', '--exclude-phase', 'ramp-down']).report.excludePhases, [
+    'warmup',
+    'ramp-up',
+    'ramp-down',
+  ]);
+});
+
+test('the bin runs as a process', () => {
+  const out = execFileSync(process.execPath, [bin, 'report', fixture('run.csv')], { encoding: 'utf8' });
+  assert.match(out, /## By phase/);
+  const help = spawnSync(process.execPath, [bin, '--help'], { encoding: 'utf8' });
+  assert.equal(help.status, 0);
+  assert.match(help.stdout, /--exclude-phase/);
+});
