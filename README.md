@@ -104,19 +104,21 @@ middleware or a two-line equivalent of the Express example. Things to know:
 ### Getting the module
 
 k6 does not read `node_modules`, so import the file directly. Either by URL,
-pinned to a version (these URLs work once the version is published and
-tagged):
+pinned to a version:
 
 ```js
-import { trackServerTiming } from 'https://cdn.jsdelivr.net/npm/k6-server-timing@0.1.0/k6/index.js';
-// or
 import { trackServerTiming } from 'https://raw.githubusercontent.com/stavares843/k6-server-timing/v0.1.0/k6/index.js';
+// or, from December 8, 2026:
+import { trackServerTiming } from 'https://cdn.jsdelivr.net/npm/k6-server-timing@0.1.0/k6/index.js';
 ```
+
+Not on npm yet: the first npm release is on December 8, 2026. The GitHub URL
+works now; the jsDelivr URL works from that date.
 
 or copied next to your script, which keeps runs offline and reviewable:
 
 ```sh
-npm install --save-dev k6-server-timing
+npm install --save-dev github:stavares843/k6-server-timing
 cp node_modules/k6-server-timing/k6/index.js load/k6-server-timing.js
 ```
 
