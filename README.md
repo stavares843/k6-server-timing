@@ -1,5 +1,7 @@
 # k6-server-timing
 
+[![npm](https://img.shields.io/npm/v/k6-server-timing)](https://www.npmjs.com/package/k6-server-timing)
+
 Split k6 response times into app, database and upstream time, using the W3C
 [`Server-Timing`](https://www.w3.org/TR/server-timing/) header your server
 already knows how to send.
