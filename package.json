@@ -1,6 +1,6 @@
 {
   "name": "k6-server-timing",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Break k6 response times into app, DB and upstream time using the W3C Server-Timing header, and report percentiles per timing, route and load phase",
   "type": "module",
   "exports": {
